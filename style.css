@@ -32,6 +32,7 @@ mark { background: var(--yellow); color: #14171b; border-radius: 2px; padding: 0
 .term .cmd { color: var(--grey); }
 .stamp { margin: 30px 0 8px; color: #6f7883; font: 14px/1 ui-monospace, Consolas, Menlo, monospace; }
 
+#answer { scroll-margin-top: 64px; }
 .row.head { color: var(--grey); font-size: 13px; }
 section img { display: block; width: 100%; height: auto; margin: 22px 0; border-radius: 8px; }
 h3 { margin: 34px 0 6px; font-size: 20px; }

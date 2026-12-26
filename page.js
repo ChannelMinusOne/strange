@@ -75,6 +75,8 @@ function roll() {
 $("roll").addEventListener("click", roll);
 for (const kind of ["wheel", "touchstart", "keydown"]) addEventListener(kind, () => { if (rolling) halt(); }, { passive: true });
 
+for (const bar of document.querySelectorAll("[data-share]")) bar.style.width = bar.dataset.share + "%";
+
 let wait = 0;
 addEventListener("scroll", () => { if (!wait) wait = requestAnimationFrame(() => { wait = 0; show(); }); }, { passive: true });
 addEventListener("resize", () => { clearTimeout(measure.later); measure.later = setTimeout(measure, 150); });
