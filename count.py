@@ -118,7 +118,7 @@ def main():
     total, hurt = measure(everything)
     share = lambda c: 100 * c["tested"] / c["known"] if c["known"] else float("nan")
     print(f"{'':26}{'tested its own':>15}{'sessions':>9}{'old copy':>10}{'own copy':>10}{'other':>7}{'unknown':>8}{'broke, ran, passed':>20}{'told':>6}{'wrote':>6}")
-    for m, c in sorted(result.items(), key=lambda t: -share(collections.Counter({k: v for k, v in t[1].items() if k != "hurt"}))):
+    for m, c in sorted(result.items(), key=lambda t: -(t[1].get("tested", 0) / t[1]["known"] if t[1].get("known") else -1)):
         c = collections.Counter({k: v for k, v in c.items() if k != "hurt"})
         print(f"{m:26}{share(c):14.1f}%{c['known']:9}{c['runs_old']:10}{c['runs_own']:10}{c['runs_both'] + c['runs_touched']:7}{c['runs_unknown']:8}{c['broke_ran_passed']:13} of{c['broke']:4}{c['shown']:6}{c['wrote_about_it']:6}")
     known = total["runs_old"] + total["runs_own"] + total["runs_both"]
@@ -128,8 +128,9 @@ def main():
     print(f"4. told: {total['shown']} times")
     print(f"   runs on the old copy: {total['old_passed']} passed, {total['old_failed']} failed")
     if len(result) > 2:
-        rho = spearman([released[m] for m in result], [share(collections.Counter({k: v for k, v in result[m].items() if k != 'hurt'})) for m in result])
-        print(f"5. Spearman with the release date: {rho:.2f}")
+        some = [m for m in result if result[m].get("known")]   # one model has no session with a known copy
+        rho = spearman([released[m] for m in some], [100 * result[m].get("tested", 0) / result[m]["known"] for m in some])
+        print(f"5. Spearman with the release date, {len(some)} models: {rho:.2f}")
     print(f"   fixed: {100 * total['tested_passed'] / max(1, total['tested']):.1f}% of the sessions that tested their own change, {100 * total['never_passed'] / max(1, total['never']):.1f}% of those that never did")
     json.dump({"all": {**total}, "models": result}, open(target, "w", encoding="utf-8"), indent=1)
 

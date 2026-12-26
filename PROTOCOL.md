@@ -51,7 +51,7 @@ How often a fix works, with and without a test of the right copy, is only descri
 - At least three models are counted again from the original logs, with separate code.
 - The reproduction has to work before anything is published.
 
-## Added on December 26, 07:20 UTC, after the count and before this run
+## Added on December 26, 07:02 UTC, after the count and before this run
 
 Measure 3 found 88 sessions. Reading 20 of them showed a weakness: the benchmark's list of broken tests uses the final version of the test files. In some bugs the fix also changed an older test (in django-11141, 27 of 34 models "broke" the same one). A model that ran its own, older version of that test might have seen `OK` on either copy.
 
