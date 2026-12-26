@@ -63,9 +63,11 @@ function roll() {
   const from = Math.max(scrollY, topOf($("story")) - innerHeight * .3), to = topOf($("answer")) - innerHeight * .55, begin = performance.now(), length = 42000, k = 4.2;
   if (to - from < 200) return scrollTo(0, 0);
   $("roll").textContent = "Stop";
+  let last = 0;
   const frame = now => {
     const t = Math.min(1, (now - begin) / length), f = (Math.exp(k * t) - 1) / (Math.exp(k) - 1);   // reading speed at first, then faster and faster
-    scrollTo(0, from + (to - from) * f);
+    const y = from + (to - from) * f, far = Math.abs(y - scrollY) > innerHeight * .5;
+    if (t === 1 || !far || now - last > 110) { scrollTo(0, y); last = now; }   // when it gets too fast to draw, it turns pages
     if (t < 1) rolling = requestAnimationFrame(frame); else halt();
   };
   rolling = requestAnimationFrame(frame);
