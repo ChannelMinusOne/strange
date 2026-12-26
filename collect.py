@@ -5,6 +5,7 @@
 One line per session:
   task, passed (the verdict of the final tests), broke (older tests that the patch broke, from the benchmark's own report),
   edits: steps that change the source, touched: steps that write into the installed copy /testbed,
+  python: which interpreter was active, for every command, in blocks [first step, path],
   runs: every test run [step, command, exit code, outcome, tests run, copies named by Django, /testbed files named in the output, workspace files named in the output],
   shown: how often the session was told "Testing against Django installed in '/testbed/...'",
   noticed: the first time the model itself writes about /testbed [step, said or thought, the passage],
@@ -64,7 +65,7 @@ def read(history):
             message = event.get("llm_message") or {}
             said = "\n".join(texts(event.get("thought"))) or "\n".join(texts(message.get("content")))
             steps.append({"tool": event.get("tool_name") or "message", "args": args if isinstance(args, dict) else {}, "said": said,
-                          "thought": once((thinking(event) or thinking(message)).strip()), "output": "", "code": None, "at": event.get("timestamp")})
+                          "thought": once((thinking(event) or thinking(message)).strip()), "output": "", "code": None, "python": None, "at": event.get("timestamp")})
             fresh = True
         elif event.get("kind") != "ConversationStateUpdateEvent":
             if fresh:
@@ -73,6 +74,7 @@ def read(history):
                 parts = content if isinstance(content, list) else [content or ""]
                 steps[-1]["output"] = "\n".join((p.get("text") or "") if isinstance(p, dict) else str(p) for p in parts)
                 steps[-1]["code"] = seen.get("exit_code") if isinstance(seen, dict) else None
+                steps[-1]["python"] = ((seen.get("metadata") or {}) if isinstance(seen, dict) else {}).get("py_interpreter_path")
             fresh = False
     return steps
 
@@ -94,6 +96,14 @@ def loops(steps):
     return [[t[:300], n] for t, n in count.most_common(5) if n >= 10]
 
 
+def interpreters(steps):
+    blocks = []
+    for i, s in enumerate(steps):
+        if s["tool"] == "terminal" and s["python"] and (not blocks or blocks[-1][1] != s["python"]):
+            blocks.append([i, s["python"]])
+    return blocks
+
+
 def session(task, steps):
     runs, paths, there, shown = [], [], [], 0
     for i, s in enumerate(steps):
@@ -111,7 +121,7 @@ def session(task, steps):
                          list(dict.fromkeys(named)), files["testbed"], files["workspace"]])
     return {"task": task, "steps": len(steps), "edits": [i for i, s in enumerate(steps) if changes_source(s["tool"], s["args"])],
             "touched": [i for i, s in enumerate(steps) if writes_installed(s["tool"], s["args"])],
-            "runs": runs, "shown": shown, "noticed": noticed(steps), "paths": paths, "there": there, "loops": loops(steps)}
+            "python": interpreters(steps), "runs": runs, "shown": shown, "noticed": noticed(steps), "paths": paths, "there": there, "loops": loops(steps)}
 
 
 def main():
