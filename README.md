@@ -100,6 +100,10 @@ We tried one bug from each of the other eleven projects ([run](https://github.co
 
 For Django, `PYTHONPATH=/workspace/django` is enough.
 
+## Where the line comes from
+
+In July 2013 Django's test runner [learned to use the copy next to it](https://github.com/django/django/commit/b2314d9e1e08749f2c05151f9cd44520d2b3a03a), always. Three months later that was [taken out again](https://github.com/django/django/commit/c573d6de173c0e6743473081cde786e749641a48) as a hack. Florian Apolloner [suggested](https://code.djangoproject.com/ticket/19941#comment:10) printing "Testing against Django installed in ..." instead, "to allow easier debugging".
+
 ## What we got wrong
 
 [PROTOCOL.md](PROTOCOL.md) was public before the count. Four of its five predictions were wrong.
