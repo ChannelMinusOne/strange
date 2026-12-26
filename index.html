@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>“Which is strange”</title>
+<meta name="description" content="An AI fixed a bug and the test passed. It shouldn't have, and the AI knew it. This is everything it thought about that, in 68 minutes.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'">
+<meta property="og:title" content="“Which is strange”">
+<meta property="og:description" content="An AI fixed a bug and the test passed. It shouldn't have, and the AI knew it. This is everything it thought about that, in 68 minutes.">
+<meta property="og:image" content="https://channelminusone.github.io/strange/card.png">
+<meta property="og:url" content="https://channelminusone.github.io/strange/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?1">
+</head>
+<body>
+<main>
+<header><i class="bars" aria-hidden="true"></i><a href="https://x.com/ChannelMinusOne">CH −1</a></header>
+
+<h1>“Which is strange”</h1>
+<p>GLM-5 got a bug in Django and fixed it in three minutes. The fix broke one of Django's own tests, and GLM-5 could see that it had to. So it ran the test.</p>
+<p>The test passed.</p>
+<p>This is everything it thought after that: 68 minutes, 78,595 words, nothing left out. The answer is on its screen three times. See if you can spot it.</p>
+<p class="buttons"><button id="roll" class="main">Scroll for me</button><a class="button" href="#answer">Just tell me</a></p>
+
+<div id="bar" aria-hidden="true"><span><b id="clock">0:00</b></span><span><b id="words">0</b> words</span><span class="hit"><b id="hits">0</b> × “which is strange”</span></div>
+<div id="story"><p class="small">Loading…</p></div>
+
+<section id="answer">
+<h2>The answer</h2>
+<p>It's the first line the test printed.</p>
+<pre class="term"><span class="cmd">/workspace/django$ python tests/runtests.py model_fields.tests.BasicFieldTests.test_abstract_inherited_fields -v 2</span>
+<mark>Testing against Django installed in '/testbed/django'</mark> with up to 16 processes</pre>
+<p>There were two copies of Django on that machine. GLM-5 worked in <code>/workspace/django</code>. The test ran on the copy in <code>/testbed</code>, where nobody had changed anything. That's why it passed.</p>
+<p>On the right copy it fails, as GLM-5 said it should. You can <a href="https://github.com/ChannelMinusOne/strange#see-for-yourself">watch it fail</a>, it takes 40 seconds.</p>
+<p>GLM-5 never found out. After 68 minutes it wrote “Perfect! All tests pass.” and handed in its fix, which was correct.</p>
+</section>
+
+<section id="others"></section>
+
+<h2>Check it</h2>
+<p><a href="https://github.com/ChannelMinusOne/strange">The repository</a> has the full session, the test on both copies, the counting scripts and the rules we wrote before counting. The logs belong to the <a href="https://index.openhands.dev/">OpenHands Index</a>, which publishes all of them. That's the only reason anyone could find this.</p>
+<p class="small">In its thoughts it's 648 times. It also wrote the sentence 56 times in a message to nobody in particular, marked in grey above. Long outputs of commands are shortened in the middle. The thoughts are not.</p>
+</main>
+<script src="page.js?1"></script>
+</body>
+</html>
