@@ -9,6 +9,7 @@ One line per session:
   shown: how often the session was told "Testing against Django installed in '/testbed/...'",
   noticed: the first time the model itself writes about /testbed [step, said or thought, the passage],
   paths: commands that can change which copy Python finds [step, command],
+  there: everything it did in /testbed [step, command or edit],
   loops: sentences it repeats ten times or more.
 
 The sessions listed in data/whole.json are also kept word for word. The archives never touch the disk.
@@ -94,11 +95,13 @@ def loops(steps):
 
 
 def session(task, steps):
-    runs, paths, shown = [], [], 0
+    runs, paths, there, shown = [], [], [], 0
     for i, s in enumerate(steps):
         named = TESTED.findall(s["output"])
         shown += any(p.startswith(INSTALLED) for p in named)
         command = str(s["args"].get("command") or "")
+        if "/testbed" in command or str(s["args"].get("path") or "").startswith("/testbed"):
+            there.append([i, f"{s['tool']} {s['args'].get('path') or ''} {command}"[:600]])
         if s["tool"] == "terminal" and PATHS.search(command):
             paths.append([i, command[:1500]])
         if s["tool"] == "terminal" and TEST_RUN.search(command):
@@ -108,7 +111,7 @@ def session(task, steps):
                          list(dict.fromkeys(named)), files["testbed"], files["workspace"]])
     return {"task": task, "steps": len(steps), "edits": [i for i, s in enumerate(steps) if changes_source(s["tool"], s["args"])],
             "touched": [i for i, s in enumerate(steps) if writes_installed(s["tool"], s["args"])],
-            "runs": runs, "shown": shown, "noticed": noticed(steps), "paths": paths, "loops": loops(steps)}
+            "runs": runs, "shown": shown, "noticed": noticed(steps), "paths": paths, "there": there, "loops": loops(steps)}
 
 
 def main():

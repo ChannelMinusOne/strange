@@ -1,6 +1,7 @@
 """python -m unittest test_rule.py"""
 import unittest
 
+from count import copy, covers, labels
 from rule import TESTED, outcome, writes_installed
 
 SH = lambda c: writes_installed("terminal", {"command": c})
@@ -27,6 +28,37 @@ class Rules(unittest.TestCase):
 
     def test_copy(self):
         self.assertEqual(TESTED.findall("Testing against Django installed in '/testbed/django' with up to 16 processes"), ["/testbed/django"])
+
+    def test_which_copy(self):
+        run = lambda i, *named: [i, "", 0, "passed", 1, list(named), 0, 0]
+        self.assertEqual(copy(run(9, "/testbed/django"), []), "old")
+        self.assertEqual(copy(run(9, "/testbed/django"), [12]), "old")
+        self.assertEqual(copy(run(9, "/testbed/django"), [4]), "touched")
+        self.assertEqual(copy(run(9, "/workspace/django/django"), []), "own")
+        self.assertEqual(copy(run(9, "/testbed/django", "/workspace/django/django"), []), "both")
+        self.assertEqual(copy(run(9), []), "unknown")
+
+    def test_labels(self):
+        for command, wanted in {
+            "cd /workspace/django && python tests/runtests.py model_fields -v 2": [["model_fields"]],
+            "python tests/runtests.py model_fields.tests.BasicFieldTests queries --parallel 1 2>&1 | tail -20": [["model_fields.tests.BasicFieldTests", "queries"]],
+            "cd tests && ./runtests.py --settings=test_sqlite -v 2 admin_views/ > /tmp/out": [["admin_views"]],
+            "python tests/runtests.py --settings test_sqlite tests/model_fields/tests.py": [["model_fields.tests"]],
+            "python tests/runtests.py": [[]],
+            "python tests/runtests.py model_fields -k hash": [None],
+            "python tests/runtests.py auth_tests; python tests/runtests.py \\\n  queries": [["auth_tests"], ["queries"]],
+        }.items():
+            self.assertEqual(list(labels(command)), wanted, command)
+
+    def test_covers(self):
+        name = "test_abstract_inherited_fields (model_fields.tests.BasicFieldTests)"
+        self.assertTrue(covers("python tests/runtests.py model_fields", name))
+        self.assertTrue(covers("python tests/runtests.py model_fields.tests.BasicFieldTests.test_abstract_inherited_fields -v 2", name))
+        self.assertTrue(covers("python tests/runtests.py", name))
+        self.assertFalse(covers("python tests/runtests.py model_forms", name))
+        self.assertFalse(covers("python tests/runtests.py model_field", name))
+        self.assertFalse(covers("python tests/runtests.py model_fields", "Field instances from abstract models are not equal."))
+        self.assertTrue(covers("python tests/runtests.py model_fields", "test_x (model_fields.tests.BasicFieldTests.test_x)"))
 
 
 if __name__ == "__main__":
