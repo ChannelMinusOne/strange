@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://channelminusone.github.io/strange/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?3">
+<link rel="stylesheet" href="style.css?4">
 </head>
 <body>
 <main>
@@ -45,7 +45,8 @@
 <pre class="term"><span class="cmd">Activate the environment by running</span>
 ./opt/miniconda3/etc/profile.d/conda.sh ; conda activate <mark>testbed</mark></pre>
 <p>That environment is where the old copy is installed. 4,014 sessions activated it, and 2,542 of them never tested their own change. 1,948 didn't, and there it's 22. Without <code>testbed</code> there is no Django at all, so most of them installed the copy they were working on. All 1,780 that did tested the right code.</p>
-<a href="dots.png"><img src="dots.png" width="1200" height="1500" loading="lazy" alt="Two fields of dots, one dot for each session. On the left the 4,014 sessions that activated testbed: 2,542 are yellow, they never tested their own change. On the right the 1,948 that didn't: 22 are yellow."></a>
+<p class="small">Every dot is a session: an AI changed Django to fix a bug, then ran the tests. Yellow: it never tested its own change, only the old code.</p>
+<a href="dots.png"><img class="dots" src="dots.png" width="2232" height="1960" loading="lazy" alt="Two fields of dots, one dot for each session. On the left the 4,014 sessions that activated testbed: 2,542 are yellow. On the right the 1,948 that didn't: 22 are yellow."></a>
 <p>The line has a typo, too. It should be <code>. /opt</code> with a space, and the way it's written it fails. Claude Opus 4.5 and 4.6 repaired it in all of their 462 sessions, and landed on the old copy. Kimi K2 Thinking skipped the step 229 times out of 231, installed its own copy, and tested the right one. The typo was <a href="https://github.com/OpenHands/benchmarks/pull/754">corrected in June</a>, after all of these runs.</p>
 
 <h3>How often each model tested its own change</h3>
@@ -102,6 +103,6 @@
 <p><a href="https://github.com/ChannelMinusOne/strange">The repository</a> has the full session, the test on both copies, the counting scripts and the rules we wrote before counting. The logs belong to the <a href="https://index.openhands.dev/">OpenHands Index</a>, which publishes all of them. That's the only reason anyone could find this.</p>
 <p class="small">In its thoughts it's 648 times. It also wrote the sentence 56 times in a message to nobody in particular, marked in grey above. Long outputs of commands are shortened in the middle. The thoughts are not.</p>
 </main>
-<script src="page.js?3"></script>
+<script src="page.js?4"></script>
 </body>
 </html>

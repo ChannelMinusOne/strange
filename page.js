@@ -10,7 +10,7 @@ function marked(parent, text) {
 
 function prose(parent, text, note) {   // paragraphs and ``` blocks, nothing else is changed
   text.split(/```\w*\n?/).forEach((part, i) => {
-    if (i % 2) { const pre = add(parent, "pre"); marked(pre, part.replace(/\n$/, "")); note(pre, part); return; }
+    if (i % 2) { const pre = add(parent, "pre"); marked(pre, part.replace(/\n$/, "")); note(pre, "``` " + part + " ```"); return; }
     for (const line of part.split(/\n+/)) if (line.trim()) { const p = add(parent, "p"); marked(p, line); note(p, line); }
   });
 }
