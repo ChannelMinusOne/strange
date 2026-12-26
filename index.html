@@ -94,6 +94,7 @@
 
 <h2>Where the second copy comes from</h2>
 <p>There used to be one. <code>/workspace/django</code> was a link to <code>/testbed</code>. But the tool the models use to look at files <a href="https://github.com/OpenHands/OpenHands/issues/5497">couldn't see through a link</a>, so in December 2024 the link <a href="https://github.com/OpenHands/OpenHands/pull/5549">became a move</a> and four days later <a href="https://github.com/OpenHands/OpenHands/pull/5659">a copy</a>. Python still loads the first one. In Django, pytest and Flask, 251 of the benchmark's 500 bugs, the tests do too.</p>
+<p>The typo is gone, but both copies are still there, so an AI that follows the instruction today ends up with the old one. <a href="https://github.com/OpenHands/benchmarks/issues/799">We reported it</a>, with a one-line fix that worked in all twelve projects of the benchmark.</p>
 
 <h2>Where the line comes from</h2>
 <p>It was added for days like this. In July 2013 Django's test runner <a href="https://github.com/django/django/commit/b2314d9e1e08749f2c05151f9cd44520d2b3a03a">learned to use the copy next to it</a>, always. With that, none of this could have happened. Three months later it was <a href="https://github.com/django/django/commit/c573d6de173c0e6743473081cde786e749641a48">taken out again</a> as a hack, and Florian Apolloner <a href="https://code.djangoproject.com/ticket/19941#comment:10">suggested</a> printing “Testing against Django installed in …” instead, “to allow easier debugging”.</p>

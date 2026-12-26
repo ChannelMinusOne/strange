@@ -98,7 +98,18 @@ In 88 sessions a model broke an older test, ran that very test after its last ch
 
 We tried one bug from each of the other eleven projects ([run](https://github.com/ChannelMinusOne/strange/actions/runs/51909433541)). The usual test command loads the old copy in pytest and Flask too. Together with Django that's 251 of the 500 bugs. In the others `python -m pytest` finds the right one, because it looks in the current folder first.
 
-For Django, `PYTHONPATH=/workspace/django` is enough.
+The typo is gone, the two copies are still there: an agent that follows the instruction today ends up with the old one. We haven't looked at runs from after June. [We reported it](https://github.com/OpenHands/benchmarks/issues/799) on December 26, 2026.
+
+What helps ([script](reproduce/fix.sh), [run](https://github.com/ChannelMinusOne/strange/actions/runs/51920121270), one bug from each of the twelve projects):
+
+| After `cp -r` | Loads the workspace |
+|---|---|
+| nothing, as today | 8 of 12 with the project's usual test command, 0 of 12 from a script in `/tmp` |
+| `PYTHONPATH=/workspace/<repo>` (with `/src` for pytest and Flask, `/lib` for Matplotlib) | 12 of 12 |
+| `/testbed` replaced with a link to the workspace | 12 of 12, for Requests only with the test command |
+| `pip install -e .` in the workspace | 11 of 12, fails for Astropy |
+
+With each of the three, the test GLM-5 couldn't explain fails, as it should.
 
 ## Where the line comes from
 
