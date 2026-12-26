@@ -50,3 +50,10 @@ How often a fix works, with and without a test of the right copy, is only descri
 - At least 20 sessions of measure 3 are opened one by one, or all of them if there are fewer.
 - At least three models are counted again from the original logs, with separate code.
 - The reproduction has to work before anything is published.
+
+## Added on December 26, 07:20 UTC, after the count and before this run
+
+Measure 3 found 88 sessions. Reading 20 of them showed a weakness: the benchmark's list of broken tests uses the final version of the test files. In some bugs the fix also changed an older test (in django-11141, 27 of 34 models "broke" the same one). A model that ran its own, older version of that test might have seen `OK` on either copy.
+
+- **Measure 8.** All 88 sessions again, in the official images: the same folders, the model's final patch, the older tests it broke, and the command it ran. Everything runs on the installed copy and on the model's own copy (`PYTHONPATH=/workspace/django`), and the broken tests also run on its own copy before the change. A session counts if the broken tests pass before the change, pass on the installed copy and fail on its own copy.
+- E6: about half of the 88 remain. Only the remaining ones will be called "broke it, ran it, was told OK".
