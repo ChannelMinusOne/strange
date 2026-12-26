@@ -132,7 +132,7 @@ python count.py data/sessions data/runs.csv data/copies.json
 ## Before us
 
 - OpenHands publishes every log of its index. Nobody could have found this otherwise.
-- [arXiv 2609.34262](https://arxiv.org/abs/2609.34262), appendix B.1, describes a similar case in SWE-bench Pro.
+- [Luo et al.](https://arxiv.org/abs/2609.34262), appendix B.1, has a case like this from SWE-Bench Pro. The tests only passed on an old installed copy of Ansible. Claude Opus 4.5 noticed, wrote "since the tests pass when using the installed ansible, we're good" and handed in its change.
 - [OpenHands/benchmarks #788](https://github.com/OpenHands/benchmarks/pull/788) mentions, for another benchmark, that the package is installed from `/testbed`.
 - Some of the models noticed by themselves. So did GLM-5, on another bug (django-13012): "Wait, I see the issue - the test is running against /testbed/django but I made the changes in /workspace/django."
 
