@@ -1,0 +1,32 @@
+# Reads the original logs once and keeps the test runs. Started by hand, never on a schedule: the logs are large and somebody else pays for them.
+name: collect
+run-name: ${{ inputs.models }}
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: JSON list of models from data/runs.csv
+        required: true
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        model: ${{ fromJSON(inputs.models) }}
+    name: ${{ matrix.model }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest test_rule.py
+      - name: Collect
+        env:
+          MODEL: ${{ matrix.model }}
+        run: time python3 collect.py data/runs.csv out "$MODEL"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.model }}
+          path: out

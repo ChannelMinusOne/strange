@@ -1,0 +1,12 @@
+# The test that passed although it couldn't: GLM-5's change to django-15315, tested on both copies of the code.
+name: reproduce
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  django-15315:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -v "$PWD/reproduce:/reproduce:ro" swebench/sweb.eval.x86_64.django_1776_django-15315:latest bash /reproduce/run.sh
