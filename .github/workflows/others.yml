@@ -1,0 +1,37 @@
+# The other eleven projects of SWE-bench Verified, one bug from each, drawn by lot: which copy do the usual commands load?
+name: others
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  which:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {bug: astropy__astropy-14369, repo: astropy, init: astropy/__init__.py, name: astropy}
+          - {bug: matplotlib__matplotlib-25122, repo: matplotlib, init: lib/matplotlib/__init__.py, name: matplotlib}
+          - {bug: mwaskom__seaborn-3187, repo: seaborn, init: seaborn/__init__.py, name: seaborn}
+          - {bug: pallets__flask-5014, repo: flask, init: src/flask/__init__.py, name: flask}
+          - {bug: psf__requests-2931, repo: requests, init: requests/__init__.py, name: requests}
+          - {bug: pydata__xarray-4695, repo: xarray, init: xarray/__init__.py, name: xarray}
+          - {bug: pylint-dev__pylint-6528, repo: pylint, init: pylint/__init__.py, name: pylint}
+          - {bug: pytest-dev__pytest-7236, repo: pytest, init: src/_pytest/__init__.py, name: _pytest}
+          - {bug: scikit-learn__scikit-learn-14983, repo: scikit-learn, init: sklearn/__init__.py, name: sklearn}
+          - {bug: sphinx-doc__sphinx-8459, repo: sphinx, init: sphinx/__init__.py, name: sphinx}
+          - {bug: sympy__sympy-19495, repo: sympy, init: sympy/__init__.py, name: sympy}
+          - {bug: django__django-15695, repo: django, init: django/__init__.py, name: django}
+    name: ${{ matrix.repo }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which copy?
+        env:
+          BUG: ${{ matrix.bug }}
+          REPO: ${{ matrix.repo }}
+          INIT: ${{ matrix.init }}
+          NAME: ${{ matrix.name }}
+        run: |
+          docker run --rm -v "$PWD/reproduce:/reproduce:ro" "swebench/sweb.eval.x86_64.${BUG/__/_1776_}:latest" bash /reproduce/others.sh "$REPO" "$INIT" "$NAME"
