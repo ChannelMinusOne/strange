@@ -57,3 +57,29 @@ Measure 3 found 88 sessions. Reading 20 of them showed a weakness: the benchmark
 
 - **Measure 8.** All 88 sessions again, in the official images: the same folders, the model's final patch, the older tests it broke, and the command it ran. Everything runs on the installed copy and on the model's own copy (`PYTHONPATH=/workspace/django`), and the broken tests also run on its own copy before the change. A session counts if the broken tests pass before the change, pass on the installed copy and fail on its own copy.
 - E6: about half of the 88 remain. Only the remaining ones will be called "broke it, ran it, was told OK".
+
+## Results, December 26, 08:00 UTC
+
+| | Expected | Found |
+|---|---|---|
+| Measure 1 | E1: at least 60% | 9,553 of 24,162 runs, 39.5%. 15,005 runs unknown, 1,864 on a `/testbed` the model had written to |
+| Measure 2 | E2: at least 50% | 2,564 of 5,962 sessions, 43.0%. 1,429 more have no run with a known copy |
+| Best model | E3: at most 60% | 99.5% (Kimi K2 Thinking, GLM-4.7, Qwen3 Coder Next) |
+| Measure 5 | E4: above 0.3 | -0.30, 33 models |
+| Measure 3 | E5: at least 50 | 88 sessions |
+| Measure 4 | | 15,699 times |
+| Measure 6 | | inside Django 78.1% of the reports say the tests pass when the bug is fixed and 77.1% when it isn't, elsewhere 79.7% and 75.1% |
+| Measure 7 | it works | passes on the installed copy, fails on the workspace and through a link |
+| Measure 8 | E6: about half of 88 | 71 of 88 |
+
+E1 to E4 were wrong, E5 was right, E6 was too low.
+
+What we noticed on the way:
+
+- Nemotron 3 Nano has no run with a known copy after a change, so it has no share, and measure 5 uses 33 models.
+- The rule for "change to the source" comes from the repository `done`. It takes files whose name starts with `check` for scratch scripts, and with them Django's own `checks.py`. The bugs 11551, 13568 and 16899 are therefore not in measures 1 to 3. We left the rule as it was.
+- In a few of the oldest bugs Django is installed as an egg, a third copy. Those runs count as unknown.
+- The table by `testbed` and `pip install` in the README was not planned. We looked for a reason after seeing the numbers.
+- Three models had been collected before we added the field `python` to `collect.py`. We stopped, added it and collected all 34 again with the same rules.
+
+Checks: the 60 runs were all counted right. Of the 20 sessions of measure 3 drawn by lot, all had the test in the command, the run after the last change and `OK` at the end. Then all 88 were run again (measure 8). Three models were counted again with separate code, the differences are listed in the README. The 60 runs were drawn from those three models, because only their full logs were on our disk and we didn't want to download 14 GB from OpenHands a second time.

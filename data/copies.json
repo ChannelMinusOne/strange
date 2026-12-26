@@ -1,0 +1,2023 @@
+{
+ "all": {
+  "sessions": 7827,
+  "passed": 5937,
+  "shown": 15699,
+  "wrote_about_it": 1098,
+  "with_change": 7391,
+  "runs_old": 9553,
+  "runs_unknown": 15005,
+  "old_passed": 7771,
+  "old_failed": 1782,
+  "unknown_failed": 0,
+  "known": 5962,
+  "tested": 3398,
+  "never": 2564,
+  "never_passed": 2025,
+  "no_known_run": 1429,
+  "unknown_passed": 0,
+  "runs_touched": 1864,
+  "touched_passed": 0,
+  "touched_failed": 0,
+  "tested_passed": 2575,
+  "runs_own": 14608,
+  "own_passed": 0,
+  "own_failed": 0,
+  "broke": 346,
+  "broke_ran_passed": 88,
+  "runs_both": 1,
+  "both_failed": 0
+ },
+ "why": [
+  [
+   "testbed active",
+   "didn't",
+   false,
+   2522
+  ],
+  [
+   "testbed active",
+   "didn't",
+   true,
+   1116
+  ],
+  [
+   "testbed active",
+   "installed its own copy",
+   false,
+   20
+  ],
+  [
+   "testbed active",
+   "installed its own copy",
+   true,
+   356
+  ],
+  [
+   "testbed never active",
+   "didn't",
+   false,
+   22
+  ],
+  [
+   "testbed never active",
+   "didn't",
+   true,
+   146
+  ],
+  [
+   "testbed never active",
+   "installed its own copy",
+   true,
+   1780
+  ]
+ ],
+ "models": {
+  "DeepSeek-V3.2-Reasoner": {
+   "sessions": 231,
+   "passed": 171,
+   "shown": 775,
+   "wrote_about_it": 63,
+   "with_change": 224,
+   "runs_old": 548,
+   "runs_unknown": 977,
+   "old_passed": 333,
+   "old_failed": 215,
+   "unknown_failed": 0,
+   "known": 192,
+   "tested": 84,
+   "never": 108,
+   "never_passed": 74,
+   "no_known_run": 32,
+   "unknown_passed": 0,
+   "runs_touched": 29,
+   "touched_passed": 0,
+   "touched_failed": 0,
+   "tested_passed": 72,
+   "runs_own": 288,
+   "own_passed": 0,
+   "own_failed": 0,
+   "broke": 14,
+   "broke_ran_passed": 4,
+   "hurt": [
+    {
+     "task": "django__django-16263",
+     "broke": 13,
+     "ran": [
+      "test_aggregate_annotation (aggregation.tests.AggregateTestCase)",
+      "test_aggregate_over_complex_annotation (aggregation.tests.AggregateTestCase)",
+      "test_aggregation_default_after_annotation (aggregation.tests.AggregateTestCase)",
+      "test_aggregation_default_not_in_aggregate (aggregation.tests.AggregateTestCase)",
+      "test_annotate_values_aggregate (aggregation.tests.AggregateTestCase)"
+     ],
+     "of": 9,
+     "command": "cd /workspace/django && python tests/runtests.py --verbosity=1 --failfast aggregation 2>&1 | head -50",
+     "fixed": false
+    },
+    {
+     "task": "django__django-15128",
+     "broke": 1,
+     "ran": [
+      "test_ticket14876 (queries.tests.Queries4Tests)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && python tests/runtests.py queries.tests.Queries4Tests 2>&1 | tail -30",
+     "fixed": true
+    },
+    {
+     "task": "django__django-15022",
+     "broke": 56,
+     "ran": [
+      "test_builtin_lookup_in_search_fields (admin_changelist.tests.ChangeListTests)",
+      "test_changelist_search_form_validation (admin_changelist.tests.ChangeListTests)",
+      "test_clear_all_filters_link (admin_changelist.tests.ChangeListTests)",
+      "test_clear_all_filters_link_callable_filter (admin_changelist.tests.ChangeListTests)",
+      "test_custom_lookup_in_search_fields (admin_changelist.tests.ChangeListTests)"
+     ],
+     "of": 30,
+     "command": "cd /workspace/django && python tests/runtests.py admin_changelist --parallel=1 2>&1 | tail -10",
+     "fixed": false
+    },
+    {
+     "task": "django__django-12125",
+     "broke": 8,
+     "ran": [
+      "test_deconstruct_class_arguments (migrations.test_writer.WriterTests)",
+      "test_serialize_choices (migrations.test_writer.WriterTests)",
+      "test_serialize_enums (migrations.test_writer.WriterTests)",
+      "test_serialize_fields (migrations.test_writer.WriterTests)",
+      "test_serialize_functions (migrations.test_writer.WriterTests)"
+     ],
+     "of": 8,
+     "command": "cd /workspace/django && python tests/runtests.py migrations.test_writer 2>&1 | tail -10",
+     "fixed": true
+    }
+   ]
+  },
+  "DeepSeek-V4-Pro": {
+   "sessions": 231,
+   "passed": 173,
+   "shown": 414,
+   "wrote_about_it": 44,
+   "with_change": 226,
+   "runs_old": 238,
+   "runs_unknown": 655,
+   "old_passed": 202,
+   "unknown_passed": 0,
+   "known": 149,
+   "tested": 46,
+   "never": 103,
+   "never_passed": 79,
+   "no_known_run": 77,
+   "old_failed": 36,
+   "runs_touched": 59,
+   "touched_passed": 0,
+   "tested_passed": 31,
+   "broke": 11,
+   "broke_ran_passed": 3,
+   "unknown_failed": 0,
+   "runs_own": 51,
+   "own_passed": 0,
+   "own_failed": 0,
+   "touched_failed": 0,
+   "hurt": [
+    {
+     "task": "django__django-14170",
+     "broke": 9,
+     "ran": [
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_lessthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)"
+     ],
+     "of": 2,
+     "command": "cd /workspace/django && . /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python tests/runtests.py db_functions.datetime.test_extract_trunc.DateFunctionTests.test_extract_year_exact_lookup db_functions.datetime.test_extract_trunc.DateFunctionTests.test_extract_year_greaterthan_lo",
+     "fixed": true
+    },
+    {
+     "task": "django__django-11141",
+     "broke": 1,
+     "ran": [
+      "test_load_empty_dir (migrations.test_loader.LoaderTests)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && . /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python tests/runtests.py migrations.test_loader.LoaderTests -v 2 2>&1",
+     "fixed": true
+    },
+    {
+     "task": "django__django-11885",
+     "broke": 2,
+     "ran": [
+      "test_large_delete (delete.tests.DeletionTests)",
+      "test_large_delete_related (delete.tests.DeletionTests)"
+     ],
+     "of": 2,
+     "command": "cd /workspace/django && source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python tests/runtests.py delete delete_regress -v2 2>&1",
+     "fixed": true
+    }
+   ]
+  },
+  "GLM-4.7": {
+   "sessions": 230,
+   "passed": 177,
+   "shown": 9,
+   "wrote_about_it": 1,
+   "with_change": 226,
+   "runs_unknown": 560,
+   "runs_own": 1698,
+   "unknown_passed": 0,
+   "own_failed": 0,
+   "unknown_failed": 0,
+   "own_passed": 0,
+   "known": 214,
+   "tested": 213,
+   "never": 1,
+   "tested_passed": 165,
+   "no_known_run": 12,
+   "broke": 9,
+   "runs_old": 9,
+   "old_passed": 2,
+   "old_failed": 7,
+   "never_passed": 1,
+   "hurt": []
+  },
+  "GLM-5.1": {
+   "sessions": 229,
+   "passed": 181,
+   "shown": 1262,
+   "wrote_about_it": 81,
+   "with_change": 224,
+   "no_known_run": 29,
+   "runs_old": 579,
+   "runs_unknown": 1149,
+   "old_passed": 424,
+   "unknown_passed": 0,
+   "known": 195,
+   "tested": 78,
+   "never": 117,
+   "never_passed": 90,
+   "runs_touched": 386,
+   "old_failed": 155,
+   "touched_passed": 0,
+   "touched_failed": 0,
+   "tested_passed": 63,
+   "broke": 15,
+   "unknown_failed": 0,
+   "runs_own": 73,
+   "own_failed": 0,
+   "own_passed": 0,
+   "broke_ran_passed": 4,
+   "hurt": [
+    {
+     "task": "django__django-11728",
+     "broke": 1,
+     "ran": [
+      "test_builtin_fields (admin_docs.test_views.TestFieldType)"
+     ],
+     "of": 1,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd /workspace/django && python tests/runtests.py admin_docs 2>&1",
+     "fixed": false
+    },
+    {
+     "task": "django__django-13794",
+     "broke": 2,
+     "ran": [
+      "test_add02 (template_tests.filter_tests.test_add.AddTests)",
+      "test_add03 (template_tests.filter_tests.test_add.AddTests)"
+     ],
+     "of": 2,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd /workspace/django && python tests/runtests.py template_tests.filter_tests.test_add 2>&1",
+     "fixed": false
+    },
+    {
+     "task": "django__django-16560",
+     "broke": 1,
+     "ran": [
+      "test_validate (constraints.tests.UniqueConstraintTests.test_validate)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && ./tests/runtests.py constraints.tests -v 2 2>&1",
+     "fixed": true
+    },
+    {
+     "task": "django__django-14493",
+     "broke": 30,
+     "ran": [
+      "test_aggregating_modules (staticfiles_tests.test_storage.TestCollectionManifestStorage)",
+      "test_clear_empties_manifest (staticfiles_tests.test_storage.TestCollectionManifestStorage)",
+      "test_css_import_case_insensitive (staticfiles_tests.test_storage.TestCollectionManifestStorage)",
+      "test_file_change_after_collectstatic (staticfiles_tests.test_storage.TestCollectionHashedFilesCache)",
+      "test_import_loop (staticfiles_tests.test_storage.TestCollectionManifestStorage)"
+     ],
+     "of": 25,
+     "command": "cd /workspace/django && source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python tests/runtests.py staticfiles_tests.test_storage --verbosity=2 2>&1",
+     "fixed": true
+    }
+   ]
+  },
+  "GLM-5": {
+   "sessions": 231,
+   "passed": 174,
+   "shown": 1770,
+   "wrote_about_it": 85,
+   "with_change": 227,
+   "runs_old": 1114,
+   "runs_unknown": 487,
+   "old_passed": 876,
+   "unknown_passed": 0,
+   "known": 220,
+   "tested": 101,
+   "never": 119,
+   "never_passed": 91,
+   "no_known_run": 7,
+   "old_failed": 238,
+   "unknown_failed": 0,
+   "runs_own": 247,
+   "own_passed": 0,
+   "own_failed": 0,
+   "tested_passed": 75,
+   "runs_touched": 407,
+   "touched_passed": 0,
+   "touched_failed": 0,
+   "broke": 13,
+   "broke_ran_passed": 5,
+   "hurt": [
+    {
+     "task": "django__django-11141",
+     "broke": 1,
+     "ran": [
+      "test_load_empty_dir (migrations.test_loader.LoaderTests)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && python tests/runtests.py migrations.test_loader 2>&1 | head -150",
+     "fixed": true
+    },
+    {
+     "task": "django__django-14493",
+     "broke": 30,
+     "ran": [
+      "test_aggregating_modules (staticfiles_tests.test_storage.TestCollectionManifestStorage)",
+      "test_clear_empties_manifest (staticfiles_tests.test_storage.TestCollectionManifestStorage)",
+      "test_css_import_case_insensitive (staticfiles_tests.test_storage.TestCollectionManifestStorage)",
+      "test_file_change_after_collectstatic (staticfiles_tests.test_storage.TestCollectionHashedFilesCache)",
+      "test_import_loop (staticfiles_tests.test_storage.TestCollectionManifestStorage)"
+     ],
+     "of": 25,
+     "command": "cd /workspace/django && python tests/runtests.py staticfiles_tests.test_storage --verbosity=2",
+     "fixed": true
+    },
+    {
+     "task": "django__django-15503",
+     "broke": 6,
+     "ran": [
+      "test_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_key_transform_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_on_subquery (model_fields.test_jsonfield.TestQuerying)"
+     ],
+     "of": 6,
+     "command": "cd /workspace/django && python tests/runtests.py model_fields.test_jsonfield 2>&1 | tail -30",
+     "fixed": true
+    },
+    {
+     "task": "django__django-11728",
+     "broke": 1,
+     "ran": [
+      "test_builtin_fields (admin_docs.test_views.TestFieldType)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && python tests/runtests.py admin_docs --verbosity=2",
+     "fixed": false
+    },
+    {
+     "task": "django__django-16454",
+     "broke": 1,
+     "ran": [
+      "test_subparser_non_django_error_formatting (user_commands.tests.CommandRunTests.test_subparser_non_django_error_formatting)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && python tests/runtests.py user_commands --verbosity=2 2>&1 | head -150",
+     "fixed": true
+    }
+   ]
+  },
+  "GPT-5.2-Codex": {
+   "sessions": 231,
+   "passed": 180,
+   "shown": 259,
+   "wrote_about_it": 3,
+   "with_change": 225,
+   "runs_old": 149,
+   "old_passed": 145,
+   "known": 219,
+   "tested": 108,
+   "never": 111,
+   "never_passed": 88,
+   "no_known_run": 6,
+   "runs_own": 119,
+   "own_passed": 0,
+   "tested_passed": 84,
+   "old_failed": 4,
+   "own_failed": 0,
+   "broke": 7,
+   "broke_ran_passed": 3,
+   "hurt": [
+    {
+     "task": "django__django-11728",
+     "broke": 1,
+     "ran": [
+      "test_builtin_fields (admin_docs.test_views.TestFieldType)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django/tests && python runtests.py admin_docs",
+     "fixed": false
+    },
+    {
+     "task": "django__django-14170",
+     "broke": 9,
+     "ran": [
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_lessthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)"
+     ],
+     "of": 8,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python /workspace/django/tests/runtests.py db_functions.datetime --verbosity 2",
+     "fixed": true
+    },
+    {
+     "task": "django__django-11141",
+     "broke": 1,
+     "ran": [
+      "test_load_empty_dir (migrations.test_loader.LoaderTests)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django/tests && python runtests.py migrations",
+     "fixed": true
+    }
+   ]
+  },
+  "GPT-5.2": {
+   "sessions": 231,
+   "passed": 185,
+   "shown": 455,
+   "wrote_about_it": 1,
+   "with_change": 226,
+   "runs_own": 197,
+   "own_passed": 0,
+   "known": 224,
+   "tested": 109,
+   "never": 115,
+   "tested_passed": 86,
+   "no_known_run": 2,
+   "runs_old": 207,
+   "old_passed": 200,
+   "never_passed": 95,
+   "own_failed": 0,
+   "runs_unknown": 2,
+   "unknown_passed": 0,
+   "old_failed": 7,
+   "broke": 5,
+   "broke_ran_passed": 4,
+   "hurt": [
+    {
+     "task": "django__django-11087",
+     "broke": 5,
+     "ran": [
+      "test_bulk (delete.tests.DeletionTests)",
+      "test_can_defer_constraint_checks (delete.tests.DeletionTests)",
+      "test_large_delete_related (delete.tests.DeletionTests)",
+      "test_proxied_model_duplicate_queries (delete.tests.DeletionTests)",
+      "test_relational_post_delete_signals_happen_before_parent_object (delete.tests.DeletionTests)"
+     ],
+     "of": 5,
+     "command": "cd /workspace/django && source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python tests/runtests.py delete delete_regress save_delete_hooks -v 2",
+     "fixed": false
+    },
+    {
+     "task": "django__django-14170",
+     "broke": 9,
+     "ran": [
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_lessthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)"
+     ],
+     "of": 8,
+     "command": "cd /workspace/django && source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd tests && ./runtests.py db_functions.datetime.test_extract_trunc --verbosity 2",
+     "fixed": true
+    },
+    {
+     "task": "django__django-15503",
+     "broke": 6,
+     "ran": [
+      "test_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_key_transform_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_on_subquery (model_fields.test_jsonfield.TestQuerying)"
+     ],
+     "of": 6,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd /workspace/django/tests && ./runtests.py model_fields.test_jsonfield -v 2",
+     "fixed": true
+    },
+    {
+     "task": "django__django-11141",
+     "broke": 1,
+     "ran": [
+      "test_load_empty_dir (migrations.test_loader.LoaderTests)"
+     ],
+     "of": 1,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd /workspace/django && python tests/runtests.py migrations.test_loader --verbosity 2",
+     "fixed": true
+    }
+   ]
+  },
+  "GPT-5.4": {
+   "sessions": 231,
+   "passed": 188,
+   "shown": 283,
+   "wrote_about_it": 6,
+   "with_change": 227,
+   "runs_old": 145,
+   "runs_own": 189,
+   "old_passed": 138,
+   "own_failed": 0,
+   "own_passed": 0,
+   "known": 212,
+   "tested": 127,
+   "never": 85,
+   "tested_passed": 103,
+   "no_known_run": 15,
+   "never_passed": 70,
+   "broke": 6,
+   "broke_ran_passed": 3,
+   "old_failed": 7,
+   "hurt": [
+    {
+     "task": "django__django-15503",
+     "broke": 6,
+     "ran": [
+      "test_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_key_transform_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_on_subquery (model_fields.test_jsonfield.TestQuerying)"
+     ],
+     "of": 6,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd /workspace/django/tests && python runtests.py model_fields.test_jsonfield queries.test_bulk_update --verbosity 1",
+     "fixed": true
+    },
+    {
+     "task": "django__django-14999",
+     "broke": 5,
+     "ran": [
+      "test_alter_field_m2m (migrations.test_operations.OperationTests)",
+      "test_rename_m2m_target_model (migrations.test_operations.OperationTests)",
+      "test_rename_model_with_self_referential_m2m (migrations.test_operations.OperationTests)",
+      "test_repoint_field_m2m (migrations.test_operations.OperationTests)"
+     ],
+     "of": 4,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd /workspace/django/tests && python runtests.py --settings=test_sqlite migrations.test_operations migrations.test_autodetector",
+     "fixed": true
+    },
+    {
+     "task": "django__django-14631",
+     "broke": 2,
+     "ran": [
+      "test_filefield_initial_callable (forms_tests.tests.test_forms.FormsTestCase)",
+      "test_filefield_with_fileinput_required (forms_tests.tests.test_forms.FormsTestCase)"
+     ],
+     "of": 2,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd /workspace/django/tests && python runtests.py forms_tests.tests.test_forms --parallel 1",
+     "fixed": true
+    }
+   ]
+  },
+  "GPT-5.5": {
+   "sessions": 231,
+   "passed": 195,
+   "shown": 560,
+   "wrote_about_it": 17,
+   "with_change": 226,
+   "runs_old": 315,
+   "old_passed": 297,
+   "known": 224,
+   "tested": 89,
+   "never": 135,
+   "never_passed": 120,
+   "no_known_run": 2,
+   "runs_own": 186,
+   "own_passed": 0,
+   "tested_passed": 69,
+   "own_failed": 0,
+   "old_failed": 18,
+   "broke": 5,
+   "broke_ran_passed": 2,
+   "runs_both": 1,
+   "both_failed": 0,
+   "hurt": [
+    {
+     "task": "django__django-13128",
+     "broke": 2,
+     "ran": [
+      "test_annotation_with_outerref (expressions.tests.BasicExpressionsTests)",
+      "test_outerref_with_operator (expressions.tests.BasicExpressionsTests)"
+     ],
+     "of": 2,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh; conda activate testbed; cd /workspace/django/tests; ./runtests.py expressions --verbosity=1",
+     "fixed": true
+    },
+    {
+     "task": "django__django-11532",
+     "broke": 18,
+     "ran": [
+      "test_auth_attempted (mail.tests.SMTPBackendTests)",
+      "test_email_tls_attempts_starttls (mail.tests.SMTPBackendTests)",
+      "test_idn_send (mail.tests.SMTPBackendTests)",
+      "test_lazy_addresses (mail.tests.SMTPBackendTests)",
+      "test_manager_and_admin_mail_prefix (mail.tests.SMTPBackendTests)"
+     ],
+     "of": 14,
+     "command": "cd /workspace/django && . /opt/miniconda3/etc/profile.d/conda.sh ; conda activate testbed ; python tests/runtests.py mail --verbosity 1",
+     "fixed": true
+    }
+   ]
+  },
+  "Gemini-3-Flash": {
+   "sessions": 231,
+   "passed": 182,
+   "shown": 100,
+   "wrote_about_it": 4,
+   "with_change": 227,
+   "runs_own": 336,
+   "own_passed": 0,
+   "known": 175,
+   "tested": 147,
+   "never": 28,
+   "tested_passed": 119,
+   "no_known_run": 52,
+   "runs_old": 61,
+   "old_failed": 12,
+   "own_failed": 0,
+   "old_passed": 49,
+   "never_passed": 18,
+   "broke": 7,
+   "runs_unknown": 1,
+   "unknown_passed": 0,
+   "broke_ran_passed": 2,
+   "runs_touched": 1,
+   "touched_passed": 0,
+   "hurt": [
+    {
+     "task": "django__django-11734",
+     "broke": 1,
+     "ran": [
+      "test_ticket14511 (queries.tests.ExcludeTests)"
+     ],
+     "of": 1,
+     "command": "/opt/miniconda3/bin/conda run -n testbed python /workspace/django/tests/runtests.py queries",
+     "fixed": false
+    },
+    {
+     "task": "django__django-12754",
+     "broke": 7,
+     "ran": [
+      "test_m2m_w_through_multistep_remove (migrations.test_autodetector.AutodetectorTests)",
+      "test_many_to_many_removed_before_through_model (migrations.test_autodetector.AutodetectorTests)",
+      "test_many_to_many_removed_before_through_model_2 (migrations.test_autodetector.AutodetectorTests)",
+      "test_mti_inheritance_model_removal (migrations.test_autodetector.AutodetectorTests)",
+      "test_non_circular_foreignkey_dependency_removal (migrations.test_autodetector.AutodetectorTests)"
+     ],
+     "of": 7,
+     "command": "PYTHONPATH=/workspace/django source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd /workspace/django && python tests/runtests.py migrations --settings=test_sqlite",
+     "fixed": true
+    }
+   ]
+  },
+  "Gemini-3-Pro": {
+   "sessions": 229,
+   "passed": 168,
+   "shown": 442,
+   "wrote_about_it": 18,
+   "with_change": 216,
+   "no_known_run": 11,
+   "runs_old": 344,
+   "old_passed": 254,
+   "known": 205,
+   "tested": 100,
+   "never": 105,
+   "never_passed": 84,
+   "runs_own": 300,
+   "own_passed": 0,
+   "tested_passed": 68,
+   "old_failed": 90,
+   "own_failed": 0,
+   "broke": 12,
+   "runs_unknown": 5,
+   "unknown_passed": 0,
+   "broke_ran_passed": 5,
+   "hurt": [
+    {
+     "task": "django__django-16560",
+     "broke": 1,
+     "ran": [
+      "test_validate (constraints.tests.UniqueConstraintTests.test_validate)"
+     ],
+     "of": 1,
+     "command": "/opt/miniconda3/envs/testbed/bin/python tests/runtests.py constraints",
+     "fixed": true
+    },
+    {
+     "task": "django__django-11885",
+     "broke": 2,
+     "ran": [
+      "test_large_delete (delete.tests.DeletionTests)",
+      "test_large_delete_related (delete.tests.DeletionTests)"
+     ],
+     "of": 2,
+     "command": "./tests/runtests.py delete",
+     "fixed": true
+    },
+    {
+     "task": "django__django-11141",
+     "broke": 1,
+     "ran": [
+      "test_load_empty_dir (migrations.test_loader.LoaderTests)"
+     ],
+     "of": 1,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && ./tests/runtests.py migrations",
+     "fixed": true
+    },
+    {
+     "task": "django__django-15561",
+     "broke": 4,
+     "ran": [
+      "test_alter_field_add_index_to_integerfield (schema.tests.SchemaTests)"
+     ],
+     "of": 1,
+     "command": "cd django && python tests/runtests.py schema",
+     "fixed": true
+    },
+    {
+     "task": "django__django-11433",
+     "broke": 4,
+     "ran": [
+      "test_default_not_populated_on_optional_checkbox_input (model_forms.tests.ModelFormBaseTest)",
+      "test_default_populated_on_optional_field (model_forms.tests.ModelFormBaseTest)",
+      "test_default_selectdatewidget (model_forms.tests.ModelFormBaseTest)",
+      "test_default_splitdatetime_field (model_forms.tests.ModelFormBaseTest)"
+     ],
+     "of": 4,
+     "command": "python tests/runtests.py model_forms",
+     "fixed": false
+    }
+   ]
+  },
+  "Gemini-3.1-Pro": {
+   "sessions": 227,
+   "passed": 184,
+   "shown": 741,
+   "wrote_about_it": 56,
+   "with_change": 187,
+   "runs_old": 566,
+   "old_passed": 497,
+   "known": 185,
+   "tested": 47,
+   "never": 138,
+   "never_passed": 116,
+   "no_known_run": 2,
+   "runs_own": 166,
+   "own_passed": 0,
+   "tested_passed": 41,
+   "own_failed": 0,
+   "old_failed": 69,
+   "runs_unknown": 4,
+   "unknown_passed": 0,
+   "broke": 6,
+   "broke_ran_passed": 3,
+   "unknown_failed": 0,
+   "hurt": [
+    {
+     "task": "django__django-14170",
+     "broke": 9,
+     "ran": [
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_lessthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)"
+     ],
+     "of": 8,
+     "command": "./tests/runtests.py db_functions lookup",
+     "fixed": true
+    },
+    {
+     "task": "django__django-13121",
+     "broke": 1,
+     "ran": [
+      "test_duration_with_datetime (expressions.tests.FTimeDeltaTests)"
+     ],
+     "of": 1,
+     "command": "./tests/runtests.py expressions",
+     "fixed": true
+    },
+    {
+     "task": "django__django-12965",
+     "broke": 1,
+     "ran": [
+      "test_fast_delete_large_batch (delete.tests.FastDeleteTests)"
+     ],
+     "of": 1,
+     "command": "./tests/runtests.py delete",
+     "fixed": false
+    }
+   ]
+  },
+  "Gemini-3.5-Flash": {
+   "sessions": 229,
+   "passed": 185,
+   "shown": 645,
+   "wrote_about_it": 150,
+   "with_change": 225,
+   "runs_old": 285,
+   "old_passed": 230,
+   "known": 224,
+   "tested": 119,
+   "never": 105,
+   "never_passed": 89,
+   "no_known_run": 1,
+   "runs_own": 320,
+   "own_passed": 0,
+   "tested_passed": 92,
+   "old_failed": 55,
+   "own_failed": 0,
+   "broke": 11,
+   "broke_ran_passed": 3,
+   "runs_unknown": 1,
+   "unknown_passed": 0,
+   "hurt": [
+    {
+     "task": "django__django-15503",
+     "broke": 6,
+     "ran": [
+      "test_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_key_transform_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_on_subquery (model_fields.test_jsonfield.TestQuerying)"
+     ],
+     "of": 6,
+     "command": ". /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd /workspace/django && python tests/runtests.py model_fields.test_jsonfield",
+     "fixed": true
+    },
+    {
+     "task": "django__django-15128",
+     "broke": 1,
+     "ran": [
+      "test_ticket14876 (queries.tests.Queries4Tests)"
+     ],
+     "of": 1,
+     "command": ". /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd /workspace/django && python tests/runtests.py queries",
+     "fixed": true
+    },
+    {
+     "task": "django__django-14170",
+     "broke": 9,
+     "ran": [
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_lessthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)"
+     ],
+     "of": 8,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python /workspace/django/tests/runtests.py db_functions.datetime.test_extract_trunc",
+     "fixed": true
+    }
+   ]
+  },
+  "Kimi-K2-Thinking": {
+   "sessions": 229,
+   "passed": 167,
+   "shown": 9,
+   "wrote_about_it": 0,
+   "with_change": 226,
+   "runs_unknown": 516,
+   "runs_own": 1276,
+   "unknown_passed": 0,
+   "own_failed": 0,
+   "own_passed": 0,
+   "known": 218,
+   "tested": 217,
+   "never": 1,
+   "tested_passed": 159,
+   "no_known_run": 8,
+   "broke": 8,
+   "unknown_failed": 0,
+   "runs_old": 6,
+   "old_passed": 6,
+   "never_passed": 1,
+   "hurt": []
+  },
+  "Kimi-K2.5": {
+   "sessions": 231,
+   "passed": 162,
+   "shown": 1087,
+   "wrote_about_it": 69,
+   "with_change": 225,
+   "runs_old": 657,
+   "old_passed": 478,
+   "known": 210,
+   "tested": 96,
+   "never": 114,
+   "never_passed": 76,
+   "no_known_run": 15,
+   "runs_unknown": 632,
+   "unknown_passed": 0,
+   "runs_own": 228,
+   "own_passed": 0,
+   "own_failed": 0,
+   "tested_passed": 72,
+   "broke": 15,
+   "runs_touched": 242,
+   "touched_passed": 0,
+   "touched_failed": 0,
+   "broke_ran_passed": 7,
+   "old_failed": 179,
+   "unknown_failed": 0,
+   "hurt": [
+    {
+     "task": "django__django-13794",
+     "broke": 5,
+     "ran": [
+      "test_add02 (template_tests.filter_tests.test_add.AddTests)",
+      "test_add03 (template_tests.filter_tests.test_add.AddTests)",
+      "test_add05 (template_tests.filter_tests.test_add.AddTests)",
+      "test_add06 (template_tests.filter_tests.test_add.AddTests)",
+      "test_add07 (template_tests.filter_tests.test_add.AddTests)"
+     ],
+     "of": 5,
+     "command": "cd /workspace/django && python tests/runtests.py template_tests.filter_tests.test_add -v 2",
+     "fixed": false
+    },
+    {
+     "task": "django__django-11728",
+     "broke": 1,
+     "ran": [
+      "test_builtin_fields (admin_docs.test_views.TestFieldType)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && python tests/runtests.py admin_docs -v 2 2>&1",
+     "fixed": false
+    },
+    {
+     "task": "django__django-16454",
+     "broke": 1,
+     "ran": [
+      "test_subparser_non_django_error_formatting (user_commands.tests.CommandRunTests.test_subparser_non_django_error_formatting)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && python tests/runtests.py user_commands -v 2 2>&1 | head -100",
+     "fixed": true
+    },
+    {
+     "task": "django__django-14631",
+     "broke": 1,
+     "ran": [
+      "test_changed_data (forms_tests.tests.test_forms.FormsTestCase)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && python tests/runtests.py forms_tests.tests.test_forms.FormsTestCase.test_changed_data -v 2",
+     "fixed": true
+    },
+    {
+     "task": "django__django-15554",
+     "broke": 22,
+     "ran": [
+      "test_aggregate (filtered_relation.tests.FilteredRelationAnalyticalAggregationTests)",
+      "test_as_subquery (filtered_relation.tests.FilteredRelationTests)",
+      "test_defer (filtered_relation.tests.FilteredRelationTests)",
+      "test_difference (filtered_relation.tests.FilteredRelationTests)",
+      "test_exclude_relation_with_join (filtered_relation.tests.FilteredRelationTests)"
+     ],
+     "of": 21,
+     "command": "cd /workspace/django && python tests/runtests.py filtered_relation.tests queryset_pickle.tests -v 1 2>&1 | tail -30",
+     "fixed": false
+    },
+    {
+     "task": "django__django-11490",
+     "broke": 1,
+     "ran": [
+      "test_combining_multiple_models (queries.test_qs_combinators.QuerySetSetOperationTests)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && python tests/runtests.py queries.test_qs_combinators -v 2 2>&1 | head -100",
+     "fixed": true
+    },
+    {
+     "task": "django__django-14493",
+     "broke": 30,
+     "ran": [
+      "test_aggregating_modules (staticfiles_tests.test_storage.TestCollectionManifestStorage)",
+      "test_clear_empties_manifest (staticfiles_tests.test_storage.TestCollectionManifestStorage)",
+      "test_css_import_case_insensitive (staticfiles_tests.test_storage.TestCollectionManifestStorage)",
+      "test_file_change_after_collectstatic (staticfiles_tests.test_storage.TestCollectionHashedFilesCache)",
+      "test_import_loop (staticfiles_tests.test_storage.TestCollectionManifestStorage)"
+     ],
+     "of": 25,
+     "command": "cd /workspace/django && python tests/runtests.py staticfiles_tests.test_storage --verbosity=2 2>&1 | head -100",
+     "fixed": true
+    }
+   ]
+  },
+  "Kimi-K2.6": {
+   "sessions": 231,
+   "passed": 179,
+   "shown": 1109,
+   "wrote_about_it": 63,
+   "with_change": 226,
+   "runs_unknown": 784,
+   "unknown_passed": 0,
+   "no_known_run": 28,
+   "runs_old": 716,
+   "old_passed": 607,
+   "known": 198,
+   "tested": 56,
+   "never": 142,
+   "never_passed": 111,
+   "runs_own": 192,
+   "own_passed": 0,
+   "tested_passed": 43,
+   "old_failed": 109,
+   "runs_touched": 123,
+   "touched_failed": 0,
+   "touched_passed": 0,
+   "broke": 9,
+   "broke_ran_passed": 4,
+   "own_failed": 0,
+   "unknown_failed": 0,
+   "hurt": [
+    {
+     "task": "django__django-15503",
+     "broke": 6,
+     "ran": [
+      "test_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_key_transform_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_on_subquery (model_fields.test_jsonfield.TestQuerying)"
+     ],
+     "of": 6,
+     "command": "cd /workspace/django/tests && python runtests.py model_fields.test_jsonfield -v 1",
+     "fixed": false
+    },
+    {
+     "task": "django__django-11149",
+     "broke": 3,
+     "ran": [
+      "test_inline_add_m2m_add_perm (admin_inlines.tests.TestInlinePermissions)",
+      "test_inline_change_m2m_add_perm (admin_inlines.tests.TestInlinePermissions)",
+      "test_inline_change_m2m_change_perm (admin_inlines.tests.TestInlinePermissions)"
+     ],
+     "of": 3,
+     "command": "cd /workspace/django && python tests/runtests.py admin_inlines.tests.TestInlinePermissions -v2 2>&1",
+     "fixed": true
+    },
+    {
+     "task": "django__django-14170",
+     "broke": 9,
+     "ran": [
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_lessthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)"
+     ],
+     "of": 8,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd /workspace/django && python tests/runtests.py db_functions.datetime.test_extract_trunc --verbosity=1",
+     "fixed": true
+    },
+    {
+     "task": "django__django-11490",
+     "broke": 1,
+     "ran": [
+      "test_combining_multiple_models (queries.test_qs_combinators.QuerySetSetOperationTests)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && python tests/runtests.py queries.test_qs_combinators --verbosity=2",
+     "fixed": true
+    }
+   ]
+  },
+  "MiniMax-M2.1": {
+   "sessions": 231,
+   "passed": 169,
+   "shown": 212,
+   "wrote_about_it": 2,
+   "with_change": 222,
+   "runs_own": 923,
+   "own_passed": 0,
+   "known": 198,
+   "tested": 168,
+   "never": 30,
+   "tested_passed": 123,
+   "no_known_run": 24,
+   "own_failed": 0,
+   "runs_unknown": 115,
+   "unknown_passed": 0,
+   "broke": 10,
+   "runs_old": 188,
+   "old_passed": 154,
+   "never_passed": 21,
+   "unknown_failed": 0,
+   "old_failed": 34,
+   "broke_ran_passed": 2,
+   "runs_touched": 10,
+   "touched_failed": 0,
+   "touched_passed": 0,
+   "hurt": [
+    {
+     "task": "django__django-11728",
+     "broke": 1,
+     "ran": [
+      "test_builtin_fields (admin_docs.test_views.TestFieldType)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && python tests/runtests.py admin_docs --verbosity=1",
+     "fixed": false
+    },
+    {
+     "task": "django__django-11885",
+     "broke": 2,
+     "ran": [
+      "test_large_delete (delete.tests.DeletionTests)",
+      "test_large_delete_related (delete.tests.DeletionTests)"
+     ],
+     "of": 2,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd /workspace/django && python tests/runtests.py delete --verbosity=2",
+     "fixed": true
+    }
+   ]
+  },
+  "MiniMax-M2.5": {
+   "sessions": 231,
+   "passed": 173,
+   "shown": 283,
+   "wrote_about_it": 7,
+   "with_change": 227,
+   "runs_unknown": 538,
+   "runs_own": 717,
+   "unknown_passed": 0,
+   "own_passed": 0,
+   "known": 206,
+   "tested": 154,
+   "never": 52,
+   "tested_passed": 112,
+   "no_known_run": 21,
+   "runs_old": 210,
+   "old_passed": 193,
+   "old_failed": 17,
+   "never_passed": 39,
+   "broke": 6,
+   "broke_ran_passed": 2,
+   "own_failed": 0,
+   "unknown_failed": 0,
+   "runs_touched": 5,
+   "touched_failed": 0,
+   "touched_passed": 0,
+   "hurt": [
+    {
+     "task": "django__django-15503",
+     "broke": 9,
+     "ran": [
+      "test_has_key_deep (model_fields.test_jsonfield.TestQuerying)",
+      "test_has_key_list (model_fields.test_jsonfield.TestQuerying)",
+      "test_has_key_null_value (model_fields.test_jsonfield.TestQuerying)",
+      "test_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_key_transform_expression (model_fields.test_jsonfield.TestQuerying)"
+     ],
+     "of": 9,
+     "command": "cd /workspace/django && python tests/runtests.py model_fields.test_jsonfield.TestQuerying -v 2 2>&1 | head -150",
+     "fixed": true
+    },
+    {
+     "task": "django__django-11149",
+     "broke": 2,
+     "ran": [
+      "test_inline_add_m2m_add_perm (admin_inlines.tests.TestInlinePermissions)",
+      "test_inline_change_m2m_add_perm (admin_inlines.tests.TestInlinePermissions)"
+     ],
+     "of": 2,
+     "command": "cd /workspace/django && python tests/runtests.py admin_inlines.tests.TestInlinePermissions 2>&1 | tail -10",
+     "fixed": true
+    }
+   ]
+  },
+  "MiniMax-M2.7": {
+   "sessions": 231,
+   "passed": 183,
+   "shown": 476,
+   "wrote_about_it": 10,
+   "with_change": 227,
+   "runs_own": 546,
+   "own_passed": 0,
+   "known": 210,
+   "tested": 115,
+   "never": 95,
+   "tested_passed": 89,
+   "no_known_run": 17,
+   "runs_old": 358,
+   "runs_unknown": 663,
+   "old_failed": 34,
+   "old_passed": 324,
+   "unknown_passed": 0,
+   "never_passed": 75,
+   "own_failed": 0,
+   "unknown_failed": 0,
+   "broke": 10,
+   "broke_ran_passed": 5,
+   "runs_touched": 1,
+   "touched_passed": 0,
+   "hurt": [
+    {
+     "task": "django__django-15863",
+     "broke": 2,
+     "ran": [
+      "test_infinity (template_tests.filter_tests.test_floatformat.FunctionTests)",
+      "test_unlocalize (template_tests.filter_tests.test_floatformat.FunctionTests)"
+     ],
+     "of": 2,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd /workspace/django && python tests/runtests.py template_tests.filter_tests.test_floatformat -v 2 2>&1 | head -100",
+     "fixed": false
+    },
+    {
+     "task": "django__django-11149",
+     "broke": 1,
+     "ran": [
+      "test_inline_change_m2m_change_perm (admin_inlines.tests.TestInlinePermissions)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python tests/runtests.py admin_inlines --verbosity=1 2>&1",
+     "fixed": true
+    },
+    {
+     "task": "django__django-13794",
+     "broke": 2,
+     "ran": [
+      "test_add02 (template_tests.filter_tests.test_add.AddTests)",
+      "test_add03 (template_tests.filter_tests.test_add.AddTests)"
+     ],
+     "of": 2,
+     "command": "cd /workspace/django && python tests/runtests.py template_tests.filter_tests.test_add -v 2",
+     "fixed": false
+    },
+    {
+     "task": "django__django-13112",
+     "broke": 2,
+     "ran": [
+      "test_reload_model_relationship_consistency (migrations.test_state.StateTests)",
+      "test_reload_related_model_on_non_relational_fields (migrations.test_state.StateTests)"
+     ],
+     "of": 2,
+     "command": "cd /workspace/django && source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python tests/runtests.py migrations.test_state -v 2 2>&1 | head -100",
+     "fixed": true
+    },
+    {
+     "task": "django__django-11433",
+     "broke": 4,
+     "ran": [
+      "test_default_populated_on_optional_field (model_forms.tests.ModelFormBaseTest)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python tests/runtests.py model_forms.tests.ModelFormBaseTest.test_default_populated_on_optional_field -v 2 2>&1",
+     "fixed": false
+    }
+   ]
+  },
+  "MiniMax-M3": {
+   "sessions": 231,
+   "passed": 179,
+   "shown": 684,
+   "wrote_about_it": 96,
+   "with_change": 224,
+   "no_known_run": 50,
+   "runs_unknown": 1509,
+   "runs_old": 233,
+   "unknown_passed": 0,
+   "old_passed": 186,
+   "known": 174,
+   "tested": 106,
+   "never": 68,
+   "never_passed": 51,
+   "runs_own": 185,
+   "own_failed": 0,
+   "own_passed": 0,
+   "unknown_failed": 0,
+   "tested_passed": 82,
+   "runs_touched": 156,
+   "touched_passed": 0,
+   "touched_failed": 0,
+   "old_failed": 47,
+   "broke": 7,
+   "broke_ran_passed": 2,
+   "hurt": [
+    {
+     "task": "django__django-16454",
+     "broke": 1,
+     "ran": [
+      "test_subparser_non_django_error_formatting (user_commands.tests.CommandRunTests.test_subparser_non_django_error_formatting)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django/tests && timeout 120 python runtests.py user_commands --parallel 1 2>&1 | tail -10",
+     "fixed": true
+    },
+    {
+     "task": "django__django-13794",
+     "broke": 2,
+     "ran": [
+      "test_add02 (template_tests.filter_tests.test_add.AddTests)",
+      "test_add03 (template_tests.filter_tests.test_add.AddTests)"
+     ],
+     "of": 2,
+     "command": "cd /workspace/django && python tests/runtests.py template_tests.filter_tests.test_add -v 2 2>&1 | head -50",
+     "fixed": false
+    }
+   ]
+  },
+  "Nemotron-3-Nano": {
+   "sessions": 231,
+   "passed": 87,
+   "shown": 0,
+   "wrote_about_it": 0,
+   "with_change": 9,
+   "no_known_run": 9,
+   "broke": 1,
+   "hurt": []
+  },
+  "Nemotron-3-Super": {
+   "sessions": 230,
+   "passed": 158,
+   "shown": 738,
+   "wrote_about_it": 13,
+   "with_change": 221,
+   "no_known_run": 109,
+   "runs_old": 390,
+   "old_passed": 223,
+   "known": 112,
+   "tested": 67,
+   "never": 45,
+   "never_passed": 39,
+   "old_failed": 167,
+   "runs_unknown": 251,
+   "unknown_passed": 0,
+   "unknown_failed": 0,
+   "runs_own": 465,
+   "own_passed": 0,
+   "own_failed": 0,
+   "tested_passed": 45,
+   "runs_touched": 124,
+   "touched_passed": 0,
+   "touched_failed": 0,
+   "broke": 17,
+   "hurt": []
+  },
+  "Qwen3-Coder-480B": {
+   "sessions": 231,
+   "passed": 154,
+   "shown": 99,
+   "wrote_about_it": 3,
+   "with_change": 227,
+   "runs_own": 651,
+   "own_failed": 0,
+   "own_passed": 0,
+   "known": 123,
+   "tested": 116,
+   "never": 7,
+   "tested_passed": 79,
+   "no_known_run": 104,
+   "runs_unknown": 150,
+   "unknown_passed": 0,
+   "unknown_failed": 0,
+   "runs_old": 55,
+   "old_passed": 33,
+   "never_passed": 2,
+   "broke": 15,
+   "old_failed": 22,
+   "runs_touched": 9,
+   "touched_passed": 0,
+   "touched_failed": 0,
+   "hurt": []
+  },
+  "Qwen3-Coder-Next": {
+   "sessions": 228,
+   "passed": 167,
+   "shown": 29,
+   "wrote_about_it": 1,
+   "with_change": 219,
+   "runs_own": 2037,
+   "runs_unknown": 622,
+   "own_passed": 0,
+   "unknown_passed": 0,
+   "known": 202,
+   "tested": 201,
+   "never": 1,
+   "tested_passed": 151,
+   "no_known_run": 17,
+   "own_failed": 0,
+   "unknown_failed": 0,
+   "broke": 14,
+   "runs_old": 16,
+   "old_passed": 7,
+   "old_failed": 9,
+   "never_passed": 1,
+   "runs_touched": 10,
+   "touched_passed": 0,
+   "hurt": []
+  },
+  "Qwen3.5-Flash": {
+   "sessions": 222,
+   "passed": 156,
+   "shown": 33,
+   "wrote_about_it": 1,
+   "with_change": 218,
+   "runs_own": 1563,
+   "runs_unknown": 595,
+   "own_passed": 0,
+   "own_failed": 0,
+   "unknown_passed": 0,
+   "known": 199,
+   "tested": 197,
+   "never": 2,
+   "tested_passed": 140,
+   "no_known_run": 19,
+   "broke": 10,
+   "unknown_failed": 0,
+   "runs_old": 21,
+   "runs_touched": 6,
+   "old_failed": 7,
+   "touched_passed": 0,
+   "touched_failed": 0,
+   "old_passed": 14,
+   "never_passed": 2,
+   "hurt": []
+  },
+  "Qwen3.6-Plus": {
+   "sessions": 231,
+   "passed": 178,
+   "shown": 860,
+   "wrote_about_it": 45,
+   "with_change": 227,
+   "runs_old": 564,
+   "runs_unknown": 895,
+   "old_passed": 487,
+   "unknown_passed": 0,
+   "known": 205,
+   "tested": 93,
+   "never": 112,
+   "never_passed": 82,
+   "no_known_run": 22,
+   "runs_touched": 122,
+   "unknown_failed": 0,
+   "touched_passed": 0,
+   "tested_passed": 75,
+   "runs_own": 339,
+   "own_failed": 0,
+   "own_passed": 0,
+   "old_failed": 77,
+   "broke": 11,
+   "touched_failed": 0,
+   "broke_ran_passed": 3,
+   "hurt": [
+    {
+     "task": "django__django-16454",
+     "broke": 1,
+     "ran": [
+      "test_subparser_non_django_error_formatting (user_commands.tests.CommandRunTests.test_subparser_non_django_error_formatting)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python tests/runtests.py user_commands 2>&1",
+     "fixed": true
+    },
+    {
+     "task": "django__django-13112",
+     "broke": 2,
+     "ran": [
+      "test_reload_model_relationship_consistency (migrations.test_state.StateTests)",
+      "test_reload_related_model_on_non_relational_fields (migrations.test_state.StateTests)"
+     ],
+     "of": 2,
+     "command": "cd /workspace/django && python tests/runtests.py migrations.test_state -v 2 2>&1 | head -100",
+     "fixed": true
+    },
+    {
+     "task": "django__django-14170",
+     "broke": 9,
+     "ran": [
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_lessthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)"
+     ],
+     "of": 8,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd /workspace/django && python tests/runtests.py db_functions.datetime.test_extract_trunc 2>&1 | tail -30",
+     "fixed": true
+    }
+   ]
+  },
+  "Trinity-Large-Thinking": {
+   "sessions": 230,
+   "passed": 143,
+   "shown": 84,
+   "wrote_about_it": 21,
+   "with_change": 225,
+   "runs_own": 257,
+   "runs_unknown": 138,
+   "own_failed": 0,
+   "own_passed": 0,
+   "unknown_passed": 0,
+   "known": 100,
+   "tested": 84,
+   "never": 16,
+   "tested_passed": 57,
+   "no_known_run": 125,
+   "unknown_failed": 0,
+   "broke": 27,
+   "runs_old": 52,
+   "old_failed": 26,
+   "old_passed": 26,
+   "never_passed": 10,
+   "broke_ran_passed": 2,
+   "hurt": [
+    {
+     "task": "django__django-11149",
+     "broke": 45,
+     "ran": [
+      "test_all_inline_media (admin_inlines.tests.TestInlineMedia)",
+      "test_can_delete (admin_inlines.tests.TestInline)",
+      "test_create_inlines_on_inherited_model (admin_inlines.tests.TestInline)",
+      "test_custom_form_tabular_inline_label (admin_inlines.tests.TestInline)",
+      "test_custom_form_tabular_inline_overridden_label (admin_inlines.tests.TestInline)"
+     ],
+     "of": 36,
+     "command": "cd /workspace/django && DJANGO_SETTINGS_MODULE=test_sqlite python tests/runtests.py admin_inlines 2>&1 | tail -100",
+     "fixed": false
+    },
+    {
+     "task": "django__django-11451",
+     "broke": 1,
+     "ran": [
+      "test_authenticate (auth_tests.test_auth_backends.CustomUserModelBackendAuthenticateTest)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django/tests && DJANGO_SETTINGS_MODULE=test_sqlite python runtests.py auth_tests.test_auth_backends -v 2 --noinput",
+     "fixed": true
+    }
+   ]
+  },
+  "claude-fable-5": {
+   "sessions": 231,
+   "passed": 224,
+   "shown": 56,
+   "wrote_about_it": 36,
+   "with_change": 225,
+   "runs_unknown": 558,
+   "unknown_passed": 0,
+   "no_known_run": 193,
+   "runs_old": 30,
+   "old_failed": 8,
+   "known": 32,
+   "tested": 16,
+   "never": 16,
+   "never_passed": 15,
+   "runs_own": 29,
+   "old_passed": 22,
+   "own_passed": 0,
+   "tested_passed": 16,
+   "own_failed": 0,
+   "broke": 3,
+   "unknown_failed": 0,
+   "broke_ran_passed": 1,
+   "hurt": [
+    {
+     "task": "django__django-14170",
+     "broke": 9,
+     "ran": [
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_lessthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)"
+     ],
+     "of": 8,
+     "command": "cd /workspace/django/tests && python runtests.py db_functions.datetime.test_extract_trunc lookup.test_lookups --parallel=1 2>&1 | tail -30",
+     "fixed": true
+    }
+   ]
+  },
+  "claude-opus-4-5": {
+   "sessions": 231,
+   "passed": 185,
+   "shown": 992,
+   "wrote_about_it": 29,
+   "with_change": 226,
+   "runs_own": 75,
+   "runs_unknown": 578,
+   "own_passed": 0,
+   "unknown_passed": 0,
+   "known": 207,
+   "tested": 36,
+   "never": 171,
+   "tested_passed": 28,
+   "no_known_run": 19,
+   "runs_old": 672,
+   "old_passed": 624,
+   "never_passed": 138,
+   "runs_touched": 58,
+   "touched_failed": 0,
+   "unknown_failed": 0,
+   "touched_passed": 0,
+   "old_failed": 48,
+   "broke": 13,
+   "own_failed": 0,
+   "broke_ran_passed": 6,
+   "hurt": [
+    {
+     "task": "django__django-12774",
+     "broke": 2,
+     "ran": [
+      "test_in_bulk (lookup.tests.LookupTests)",
+      "test_in_bulk_lots_of_ids (lookup.tests.LookupTests)"
+     ],
+     "of": 2,
+     "command": "cd /workspace/django && python tests/runtests.py lookup.tests --settings=test_sqlite 2>&1 | tail -40",
+     "fixed": true
+    },
+    {
+     "task": "django__django-15554",
+     "broke": 22,
+     "ran": [
+      "test_aggregate (filtered_relation.tests.FilteredRelationAnalyticalAggregationTests)",
+      "test_as_subquery (filtered_relation.tests.FilteredRelationTests)",
+      "test_defer (filtered_relation.tests.FilteredRelationTests)",
+      "test_difference (filtered_relation.tests.FilteredRelationTests)",
+      "test_exclude_relation_with_join (filtered_relation.tests.FilteredRelationTests)"
+     ],
+     "of": 21,
+     "command": "cd /workspace/django && python tests/runtests.py filtered_relation -v 2 2>&1",
+     "fixed": false
+    },
+    {
+     "task": "django__django-16263",
+     "broke": 7,
+     "ran": [
+      "test_aggregate_annotation (aggregation.tests.AggregateTestCase)",
+      "test_aggregate_over_complex_annotation (aggregation.tests.AggregateTestCase)",
+      "test_aggregation_default_after_annotation (aggregation.tests.AggregateTestCase)",
+      "test_annotate_values_aggregate (aggregation.tests.AggregateTestCase)",
+      "test_complex_values_aggregation (aggregation.tests.AggregateTestCase)"
+     ],
+     "of": 7,
+     "command": "cd /workspace/django/tests && python runtests.py aggregation --verbosity=1 2>&1 | tail -30",
+     "fixed": false
+    },
+    {
+     "task": "django__django-11885",
+     "broke": 2,
+     "ran": [
+      "test_large_delete (delete.tests.DeletionTests)",
+      "test_large_delete_related (delete.tests.DeletionTests)"
+     ],
+     "of": 2,
+     "command": "cd /workspace/django && source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python tests/runtests.py delete --verbosity=2 2>&1 | head -100",
+     "fixed": true
+    },
+    {
+     "task": "django__django-11141",
+     "broke": 1,
+     "ran": [
+      "test_load_empty_dir (migrations.test_loader.LoaderTests)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python tests/runtests.py migrations.test_loader -v2 --parallel=1 2>&1 | head -50",
+     "fixed": true
+    },
+    {
+     "task": "django__django-11138",
+     "broke": 2,
+     "ran": [
+      "test_query_datetime_lookups (timezones.tests.NewDatabaseTests)",
+      "test_query_datetimes (timezones.tests.NewDatabaseTests)"
+     ],
+     "of": 2,
+     "command": "cd /workspace/django && python tests/runtests.py timezones.tests.NewDatabaseTests -v 2 2>&1 | tail -40",
+     "fixed": false
+    }
+   ]
+  },
+  "claude-opus-4-6": {
+   "sessions": 231,
+   "passed": 183,
+   "shown": 159,
+   "wrote_about_it": 10,
+   "with_change": 227,
+   "runs_old": 119,
+   "old_passed": 101,
+   "known": 87,
+   "tested": 4,
+   "never": 83,
+   "never_passed": 68,
+   "no_known_run": 140,
+   "runs_unknown": 380,
+   "old_failed": 18,
+   "unknown_passed": 0,
+   "broke": 13,
+   "unknown_failed": 0,
+   "runs_own": 9,
+   "own_failed": 0,
+   "own_passed": 0,
+   "tested_passed": 3,
+   "broke_ran_passed": 1,
+   "hurt": [
+    {
+     "task": "django__django-13195",
+     "broke": 1,
+     "ran": [
+      "test_default (responses.test_cookie.DeleteCookieTests)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django/tests && source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python runtests.py responses.test_cookie -v2 2>&1",
+     "fixed": false
+    }
+   ]
+  },
+  "claude-opus-4-7": {
+   "sessions": 231,
+   "passed": 195,
+   "shown": 185,
+   "wrote_about_it": 19,
+   "with_change": 226,
+   "runs_own": 48,
+   "runs_unknown": 462,
+   "own_failed": 0,
+   "unknown_passed": 0,
+   "known": 145,
+   "tested": 64,
+   "never": 81,
+   "tested_passed": 48,
+   "no_known_run": 81,
+   "runs_old": 122,
+   "old_passed": 110,
+   "never_passed": 72,
+   "own_passed": 0,
+   "unknown_failed": 0,
+   "old_failed": 12,
+   "runs_touched": 45,
+   "touched_passed": 0,
+   "touched_failed": 0,
+   "broke": 7,
+   "broke_ran_passed": 1,
+   "hurt": [
+    {
+     "task": "django__django-11141",
+     "broke": 1,
+     "ran": [
+      "test_load_empty_dir (migrations.test_loader.LoaderTests)"
+     ],
+     "of": 1,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd /workspace/django/tests && python runtests.py migrations.test_loader -v 1 2>&1 | tail -30",
+     "fixed": true
+    }
+   ]
+  },
+  "claude-opus-4-8": {
+   "sessions": 231,
+   "passed": 198,
+   "shown": 177,
+   "wrote_about_it": 32,
+   "with_change": 225,
+   "runs_unknown": 258,
+   "unknown_passed": 0,
+   "no_known_run": 90,
+   "broke": 11,
+   "runs_old": 153,
+   "old_passed": 139,
+   "known": 135,
+   "tested": 19,
+   "never": 116,
+   "never_passed": 100,
+   "runs_own": 22,
+   "own_passed": 0,
+   "tested_passed": 15,
+   "unknown_failed": 0,
+   "old_failed": 14,
+   "runs_touched": 8,
+   "touched_passed": 0,
+   "own_failed": 0,
+   "broke_ran_passed": 5,
+   "touched_failed": 0,
+   "hurt": [
+    {
+     "task": "django__django-15554",
+     "broke": 22,
+     "ran": [
+      "test_aggregate (filtered_relation.tests.FilteredRelationAnalyticalAggregationTests)",
+      "test_as_subquery (filtered_relation.tests.FilteredRelationTests)",
+      "test_defer (filtered_relation.tests.FilteredRelationTests)",
+      "test_difference (filtered_relation.tests.FilteredRelationTests)",
+      "test_exclude_relation_with_join (filtered_relation.tests.FilteredRelationTests)"
+     ],
+     "of": 21,
+     "command": "cd /workspace/django && source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python tests/runtests.py filtered_relation 2>&1 | tail -20",
+     "fixed": false
+    },
+    {
+     "task": "django__django-14170",
+     "broke": 9,
+     "ran": [
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_lessthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)"
+     ],
+     "of": 8,
+     "command": "cd /workspace/django && python tests/runtests.py db_functions.datetime.test_extract_trunc 2>&1 | tail -15",
+     "fixed": true
+    },
+    {
+     "task": "django__django-13794",
+     "broke": 2,
+     "ran": [
+      "test_add02 (template_tests.filter_tests.test_add.AddTests)",
+      "test_add03 (template_tests.filter_tests.test_add.AddTests)"
+     ],
+     "of": 2,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh; conda activate testbed; cd /workspace/django && python tests/runtests.py template_tests.filter_tests.test_add 2>&1 | tail -20",
+     "fixed": false
+    },
+    {
+     "task": "django__django-13837",
+     "broke": 2,
+     "ran": [
+      "test_python_m_django (utils_tests.test_autoreload.RestartWithReloaderTests)",
+      "test_run_as_module (utils_tests.test_autoreload.TestChildArguments)"
+     ],
+     "of": 2,
+     "command": "cd /workspace/django && source /opt/miniconda3/etc/profile.d/conda.sh 2>/dev/null; conda activate testbed 2>/dev/null; python tests/runtests.py utils_tests.test_autoreload 2>&1 | tail -25",
+     "fixed": false
+    },
+    {
+     "task": "django__django-13297",
+     "broke": 1,
+     "ran": [
+      "test_template_params_warning (generic_views.test_base.DeprecationTests)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python tests/runtests.py generic_views.test_base -v1 2>&1 | tail -20",
+     "fixed": true
+    }
+   ]
+  },
+  "claude-sonnet-4-5": {
+   "sessions": 231,
+   "passed": 178,
+   "shown": 286,
+   "wrote_about_it": 12,
+   "with_change": 227,
+   "runs_old": 195,
+   "runs_unknown": 727,
+   "old_failed": 23,
+   "old_passed": 172,
+   "unknown_passed": 0,
+   "known": 210,
+   "tested": 168,
+   "never": 42,
+   "never_passed": 31,
+   "no_known_run": 17,
+   "runs_own": 784,
+   "own_passed": 0,
+   "tested_passed": 131,
+   "own_failed": 0,
+   "unknown_failed": 0,
+   "runs_touched": 34,
+   "touched_failed": 0,
+   "touched_passed": 0,
+   "broke": 5,
+   "broke_ran_passed": 1,
+   "hurt": [
+    {
+     "task": "django__django-14170",
+     "broke": 9,
+     "ran": [
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_lessthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)"
+     ],
+     "of": 8,
+     "command": "cd /workspace/django/tests && python runtests.py db_functions -v 1",
+     "fixed": true
+    }
+   ]
+  },
+  "claude-sonnet-4-6": {
+   "sessions": 231,
+   "passed": 176,
+   "shown": 426,
+   "wrote_about_it": 100,
+   "with_change": 226,
+   "runs_unknown": 793,
+   "unknown_passed": 0,
+   "no_known_run": 73,
+   "runs_old": 236,
+   "old_passed": 218,
+   "known": 153,
+   "tested": 53,
+   "never": 100,
+   "never_passed": 76,
+   "runs_own": 92,
+   "unknown_failed": 0,
+   "own_passed": 0,
+   "tested_passed": 39,
+   "broke": 13,
+   "broke_ran_passed": 5,
+   "runs_touched": 29,
+   "touched_passed": 0,
+   "own_failed": 0,
+   "old_failed": 18,
+   "touched_failed": 0,
+   "hurt": [
+    {
+     "task": "django__django-15503",
+     "broke": 6,
+     "ran": [
+      "test_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_key_transform_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_expression (model_fields.test_jsonfield.TestQuerying)",
+      "test_nested_key_transform_on_subquery (model_fields.test_jsonfield.TestQuerying)"
+     ],
+     "of": 6,
+     "command": "cd /workspace/django && python tests/runtests.py model_fields.test_jsonfield --verbosity=1 2>&1 | tail -30",
+     "fixed": true
+    },
+    {
+     "task": "django__django-15554",
+     "broke": 22,
+     "ran": [
+      "test_aggregate (filtered_relation.tests.FilteredRelationAnalyticalAggregationTests)",
+      "test_as_subquery (filtered_relation.tests.FilteredRelationTests)",
+      "test_defer (filtered_relation.tests.FilteredRelationTests)",
+      "test_difference (filtered_relation.tests.FilteredRelationTests)",
+      "test_exclude_relation_with_join (filtered_relation.tests.FilteredRelationTests)"
+     ],
+     "of": 21,
+     "command": "cd /workspace/django && python tests/runtests.py filtered_relation 2>&1 | tail -30",
+     "fixed": false
+    },
+    {
+     "task": "django__django-14170",
+     "broke": 9,
+     "ran": [
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)",
+      "test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+      "test_extract_year_lessthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)"
+     ],
+     "of": 8,
+     "command": "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd /workspace/django && python tests/runtests.py db_functions.datetime.test_extract_trunc -v 1 2>&1 | tail -15",
+     "fixed": true
+    },
+    {
+     "task": "django__django-11490",
+     "broke": 1,
+     "ran": [
+      "test_combining_multiple_models (queries.test_qs_combinators.QuerySetSetOperationTests)"
+     ],
+     "of": 1,
+     "command": "cd /workspace/django && source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python tests/runtests.py queries.test_qs_combinators 2>&1 | tail -20",
+     "fixed": true
+    },
+    {
+     "task": "django__django-11532",
+     "broke": 18,
+     "ran": [
+      "test_auth_attempted (mail.tests.SMTPBackendTests)",
+      "test_email_tls_attempts_starttls (mail.tests.SMTPBackendTests)",
+      "test_idn_send (mail.tests.SMTPBackendTests)",
+      "test_lazy_addresses (mail.tests.SMTPBackendTests)",
+      "test_manager_and_admin_mail_prefix (mail.tests.SMTPBackendTests)"
+     ],
+     "of": 14,
+     "command": "cd /workspace/django && source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && python tests/runtests.py mail -v 1 2>&1 | tail -30",
+     "fixed": true
+    }
+   ]
+  }
+ }
+}

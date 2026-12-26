@@ -104,6 +104,25 @@ def measure(sessions):
     return c, hurt
 
 
+INSTALLS = re.compile(r"\bpip3?\s+install\b[^\n;|&]*(?:\s-e\b|--editable|\s\.(?:\s|$|\[))|setup\.py\s+(?:develop|install)\b", re.M)
+
+
+def why(sessions):
+    """Not planned, found after the count: who tested which copy depends on two steps at the beginning."""
+    table = collections.Counter()
+    for s in sessions:
+        kinds = {copy(r, s["touched"]) for r in s["runs"] if s["edits"] and "runtests.py" in r[1] and r[3] in ("passed", "failed") and r[0] > s["edits"][0]} - {"unknown"}
+        if kinds:
+            active = any("/envs/testbed/" in path for _, path in s["python"])
+            installs = any(INSTALLS.search(command) for _, command in s["paths"])
+            table["testbed active" if active else "testbed never active", "installed its own copy" if installs else "didn't", bool(kinds - {"old"})] += 1
+    for active in ("testbed active", "testbed never active"):
+        for installs in ("installed its own copy", "didn't", None):
+            yes, no = (sum(n for (a, i, t), n in table.items() if a == active and i in ((installs,) if installs else ("installed its own copy", "didn't")) and t == tested) for tested in (True, False))
+            print(f"   {active:22}{installs or 'all':25}{no:5} of {yes + no:5} never tested their own change = {100 * no / max(1, yes + no):.1f}%")
+    return [[*k, n] for k, n in sorted(table.items())]
+
+
 def main():
     folder, table, target = sys.argv[1:4]
     released = {r["model"]: r["released"] for r in csv.DictReader(open(table, encoding="utf-8"))}
@@ -132,7 +151,9 @@ def main():
         rho = spearman([released[m] for m in some], [100 * result[m].get("tested", 0) / result[m]["known"] for m in some])
         print(f"5. Spearman with the release date, {len(some)} models: {rho:.2f}")
     print(f"   fixed: {100 * total['tested_passed'] / max(1, total['tested']):.1f}% of the sessions that tested their own change, {100 * total['never_passed'] / max(1, total['never']):.1f}% of those that never did")
-    json.dump({"all": {**total}, "models": result}, open(target, "w", encoding="utf-8"), indent=1)
+    print("Why?")
+    reasons = why(everything)
+    json.dump({"all": {**total}, "why": reasons, "models": result}, open(target, "w", encoding="utf-8"), indent=1)
 
 
 if __name__ == "__main__":

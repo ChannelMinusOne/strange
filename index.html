@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://channelminusone.github.io/strange/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?1">
+<link rel="stylesheet" href="style.css?2">
 </head>
 <body>
 <main>
@@ -35,9 +35,68 @@
 <p>There were two copies of Django on that machine. GLM-5 worked in <code>/workspace/django</code>. The test ran on the copy in <code>/testbed</code>, where nobody had changed anything. That's why it passed.</p>
 <p>On the right copy it fails, as GLM-5 said it should. You can <a href="https://github.com/ChannelMinusOne/strange#see-for-yourself">watch it fail</a>, it takes 40 seconds.</p>
 <p>GLM-5 never found out. After 68 minutes it wrote “Perfect! All tests pass.” and handed in its fix, which was correct.</p>
+<p>On <a href="https://code.djangoproject.com/ticket/31651">another bug</a> it did see it: “Wait, I see the issue - the test is running against /testbed/django but I made the changes in /workspace/django.”</p>
 </section>
 
-<section id="others"></section>
+<section id="others">
+<h2>It isn't just GLM-5</h2>
+<p>34 AI models got the same 231 bugs in Django, and the logs are public. So we counted. After the first change to the code, 9,553 of 24,162 test runs tested the old copy. In 2,564 of 5,962 sessions, the AI never tested its own change. Not once.</p>
+<p>What decided it was step 2.1 of the task:</p>
+<pre class="term"><span class="cmd">Activate the environment by running</span>
+./opt/miniconda3/etc/profile.d/conda.sh ; conda activate <mark>testbed</mark></pre>
+<p>That environment is where the old copy is installed. 4,014 sessions activated it, and 2,542 of them never tested their own change. 1,948 didn't, and there it's 22. Without <code>testbed</code> there is no Django at all, so most of them installed the copy they were working on. All 1,780 that did tested the right code.</p>
+<a href="dots.png"><img src="dots.png" width="1200" height="1500" loading="lazy" alt="Two fields of dots, one dot for each session. On the left the 4,014 sessions that activated testbed: 2,542 are yellow, they never tested their own change. On the right the 1,948 that didn't: 22 are yellow."></a>
+<p>The line has a typo, too. It should be <code>. /opt</code> with a space, and the way it's written it fails. Claude Opus 4.5 and 4.6 repaired it in all of their 462 sessions, and landed on the old copy. Kimi K2 Thinking skipped the step 229 times out of 231, installed its own copy, and tested the right one. The typo was <a href="https://github.com/OpenHands/benchmarks/pull/754">corrected in June</a>, after all of these runs.</p>
+
+<h3>How often each model tested its own change</h3>
+<p class="small">Second number: how often it activated <code>testbed</code>. Nemotron 3 Nano is missing, none of its runs could be read.</p>
+<div class="models">
+<div class="row head"><span></span><b></b><span>tested</span><span>testbed</span></div>
+<div class="row"><span>Kimi K2 Thinking</span><i style="width:99.5%"></i><span>100%</span><span>1%</span></div>
+<div class="row"><span>GLM-4.7</span><i style="width:99.5%"></i><span>100%</span><span>1%</span></div>
+<div class="row"><span>Qwen3 Coder Next</span><i style="width:99.5%"></i><span>100%</span><span>0%</span></div>
+<div class="row"><span>Qwen3.5 Flash</span><i style="width:99.0%"></i><span>99%</span><span>1%</span></div>
+<div class="row"><span>Qwen3 Coder 480B</span><i style="width:94.3%"></i><span>94%</span><span>11%</span></div>
+<div class="row"><span>MiniMax M2.1</span><i style="width:84.8%"></i><span>85%</span><span>19%</span></div>
+<div class="row"><span>Gemini 3 Flash</span><i style="width:84.0%"></i><span>84%</span><span>85%</span></div>
+<div class="row"><span>Trinity Large Thinking</span><i style="width:84.0%"></i><span>84%</span><span>20%</span></div>
+<div class="row"><span>Claude Sonnet 4.5</span><i style="width:80.0%"></i><span>80%</span><span>25%</span></div>
+<div class="row"><span>MiniMax M2.5</span><i style="width:74.8%"></i><span>75%</span><span>28%</span></div>
+<div class="row"><span>MiniMax M3</span><i style="width:60.9%"></i><span>61%</span><span>72%</span></div>
+<div class="row"><span>GPT-5.4</span><i style="width:59.9%"></i><span>60%</span><span>97%</span></div>
+<div class="row"><span>Nemotron 3 Super</span><i style="width:59.8%"></i><span>60%</span><span>50%</span></div>
+<div class="row"><span>MiniMax M2.7</span><i style="width:54.8%"></i><span>55%</span><span>51%</span></div>
+<div class="row"><span>Gemini 3.5 Flash</span><i style="width:53.1%"></i><span>53%</span><span>99%</span></div>
+<div class="row"><span>Claude Fable 5</span><i style="width:50.0%"></i><span>50%</span><span>100%</span></div>
+<div class="row"><span>GPT-5.2 Codex</span><i style="width:49.3%"></i><span>49%</span><span>99%</span></div>
+<div class="row"><span>Gemini 3 Pro</span><i style="width:48.8%"></i><span>49%</span><span>98%</span></div>
+<div class="row"><span>GPT-5.2</span><i style="width:48.7%"></i><span>49%</span><span>100%</span></div>
+<div class="row"><span>GLM-5</span><i style="width:45.9%"></i><span>46%</span><span>91%</span></div>
+<div class="row"><span>Kimi K2.5</span><i style="width:45.7%"></i><span>46%</span><span>85%</span></div>
+<div class="row"><span>Qwen3.6 Plus</span><i style="width:45.4%"></i><span>45%</span><span>73%</span></div>
+<div class="row"><span>Claude Opus 4.7</span><i style="width:44.1%"></i><span>44%</span><span>89%</span></div>
+<div class="row"><span>DeepSeek V3.2</span><i style="width:43.8%"></i><span>44%</span><span>68%</span></div>
+<div class="row"><span>GLM-5.1</span><i style="width:40.0%"></i><span>40%</span><span>96%</span></div>
+<div class="row"><span>GPT-5.5</span><i style="width:39.7%"></i><span>40%</span><span>99%</span></div>
+<div class="row"><span>Claude Sonnet 4.6</span><i style="width:34.6%"></i><span>35%</span><span>97%</span></div>
+<div class="row"><span>DeepSeek V4 Pro</span><i style="width:30.9%"></i><span>31%</span><span>88%</span></div>
+<div class="row"><span>Kimi K2.6</span><i style="width:28.3%"></i><span>28%</span><span>98%</span></div>
+<div class="row"><span>Gemini 3.1 Pro</span><i style="width:25.4%"></i><span>25%</span><span>100%</span></div>
+<div class="row"><span>Claude Opus 4.5</span><i style="width:17.4%"></i><span>17%</span><span>100%</span></div>
+<div class="row"><span>Claude Opus 4.8</span><i style="width:14.1%"></i><span>14%</span><span>95%</span></div>
+<div class="row"><span>Claude Opus 4.6</span><i style="width:4.6%"></i><span>5%</span><span>100%</span></div>
+</div>
+
+<h2>Did it matter?</h2>
+<p>The scores are fine. The final grading applies the finished change to a clean copy and tests the right code.</p>
+<p>But look at it from the inside. In 88 sessions a model broke one of Django's older tests, ran that very test, and was told OK. We ran all 88 again, on both copies. In 71 of them the test really fails on the copy the model had changed. 35 of those had fixed the bug, and every test they still failed was one they had just seen pass.</p>
+
+<h2>Where the second copy comes from</h2>
+<p>There used to be one. <code>/workspace/django</code> was a link to <code>/testbed</code>. But the tool the models use to look at files <a href="https://github.com/OpenHands/OpenHands/issues/5497">couldn't see through a link</a>, so in December 2024 the link <a href="https://github.com/OpenHands/OpenHands/pull/5549">became a move</a> and four days later <a href="https://github.com/OpenHands/OpenHands/pull/5659">a copy</a>. Python still loads the first one. In Django, pytest and Flask, 251 of the benchmark's 500 bugs, the tests do too.</p>
+
+<h2>What we got wrong</h2>
+<p>We wrote down five predictions before counting, and four were wrong. We expected the old copy in at least 60% of the runs, it was 39.5%. We expected at least half of the sessions never to test their own change, it was 43%. We thought no model would do better than 60%. 11 did, and four reached 99%. And we thought newer models would do it more often. If anything, they do it less.</p>
+</section>
 
 <h2>Check it</h2>
 <p><a href="https://github.com/ChannelMinusOne/strange">The repository</a> has the full session, the test on both copies, the counting scripts and the rules we wrote before counting. The logs belong to the <a href="https://index.openhands.dev/">OpenHands Index</a>, which publishes all of them. That's the only reason anyone could find this.</p>
